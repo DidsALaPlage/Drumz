@@ -1,0 +1,388 @@
+{
+  "format": "drumz-preset-v1",
+  "presets": [
+    {
+      "name": "Mud Golem",
+      "category": "Creature",
+      "description": "A low, wet croak that folds in on itself. Heavy comb and squelchy band-pass body.",
+      "params": {
+        "wave": 2, "pitch": 55, "pitchEnv": 30, "pitchTime": 0.18, "partialRatio": 1.5, "partialMix": 35,
+        "fmRatio": 1.5, "fmAmount": 25, "fmFeedback": 20, "fmDecay": 0.35, "ringAmount": 25, "ringRatio": 1.33,
+        "noiseAmount": 20, "noiseTone": 25, "fold": 25, "filterMode": 0, "cutoff": 900, "resonance": 65,
+        "filterEnv": 70, "filterDecay": 0.4, "combTune": 140, "combFeedback": 72, "combMix": 55, "drive": 40,
+        "crush": 25, "ampAttack": 0.003, "ampHold": 0.04, "ampDecay": 0.65, "lfoTarget": 2, "lfoRate": 5.5,
+        "lfoDepth": 25, "delayTime": 150, "delayFeedback": 30, "delayMix": 12, "delayMod": 35, "reverbMix": 18
+      }
+    },
+    {
+      "name": "Radio Insect",
+      "category": "Creature",
+      "description": "A fast, high insect chirp built from pulse waves, ring modulation and a hard band-pass.",
+      "params": {
+        "wave": 4, "pitch": 900, "pitchEnv": 24, "pitchTime": 0.035, "pulseWidth": 18, "partialRatio": 3.7,
+        "partialMix": 40, "fmRatio": 5.1, "fmAmount": 55, "fmFeedback": 30, "fmDecay": 0.06, "ringAmount": 70,
+        "ringRatio": 4.2, "noiseAmount": 8, "noiseTone": 65, "fold": 20, "filterMode": 1, "cutoff": 2400,
+        "resonance": 55, "filterEnv": 60, "filterDecay": 0.08, "combTune": 800, "combFeedback": 60, "combMix": 40,
+        "drive": 20, "ampAttack": 0.001, "ampDecay": 0.12, "lfoTarget": 1, "lfoRate": 26, "lfoDepth": 15,
+        "delayTime": 37, "delayFeedback": 35, "delayMix": 18, "delayMod": 55, "reverbMix": 10, "width": 130
+      }
+    },
+    {
+      "name": "Wet Goblin",
+      "category": "Creature",
+      "description": "Gurgling formant chatter. A resonant comb turns a short growl into gibberish.",
+      "params": {
+        "wave": 2, "pitch": 180, "pitchEnv": 36, "pitchTime": 0.09, "partialMix": 20, "fmRatio": 1.5, "fmAmount": 35,
+        "fmFeedback": 15, "fmDecay": 0.22, "ringAmount": 20, "ringRatio": 0.5, "noiseAmount": 30, "noiseTone": 40,
+        "fold": 35, "filterMode": 1, "cutoff": 700, "resonance": 75, "filterEnv": 40, "filterDecay": 0.16,
+        "combTune": 240, "combFeedback": 80, "combMix": 65, "drive": 35, "crush": 15, "ampAttack": 0.005,
+        "ampHold": 0.04, "ampDecay": 0.28, "lfoTarget": 2, "lfoRate": 9, "lfoDepth": 35, "delayTime": 110,
+        "delayFeedback": 45, "delayMix": 20, "delayMod": 80, "reverbMix": 20, "width": 120
+      }
+    },
+    {
+      "name": "Beetle Choir",
+      "category": "Creature",
+      "description": "A slow, buzzing swarm of detuned partials. Long enough to hear the fold LFO moving through it.",
+      "params": {
+        "wave": 4, "pitch": 130, "pitchEnv": 12, "pitchTime": 0.6, "pulseWidth": 8, "partialRatio": 1.01,
+        "partialMix": 65, "fmRatio": 2.02, "fmAmount": 40, "fmFeedback": 50, "fmDecay": 0.8, "ringAmount": 50,
+        "ringRatio": 1.5, "noiseAmount": 35, "noiseTone": 55, "fold": 55, "filterMode": 1, "cutoff": 1300,
+        "resonance": 45, "filterEnv": 30, "filterDecay": 0.9, "combTune": 420, "combFeedback": 88, "combMix": 60,
+        "drive": 25, "crush": 35, "ampAttack": 0.12, "ampHold": 0.25, "ampDecay": 1.4, "level": -5, "lfoTarget": 3,
+        "lfoRate": 7.3, "lfoDepth": 50, "delayTime": 320, "delayFeedback": 65, "delayMix": 30, "delayMod": 45,
+        "reverbSize": 72, "reverbDamp": 35, "reverbPre": 40, "reverbMix": 35, "width": 160
+      }
+    },
+    {
+      "name": "Rust Piston",
+      "category": "Machine",
+      "description": "A pneumatic thump with a metallic ring and a short, dusty exhaust.",
+      "params": {
+        "wave": 3, "pitch": 70, "pitchEnv": 36, "pitchTime": 0.08, "partialRatio": 2.7, "partialMix": 35,
+        "fmRatio": 1.4, "fmAmount": 45, "fmFeedback": 35, "fmDecay": 0.25, "ringAmount": 35, "ringRatio": 1.7,
+        "noiseAmount": 25, "noiseTone": 35, "fold": 45, "cutoff": 1800, "resonance": 50, "filterEnv": 55,
+        "filterDecay": 0.25, "combTune": 240, "combFeedback": 78, "combMix": 55, "drive": 60, "crush": 30,
+        "decimate": 15, "ampHold": 0.02, "ampDecay": 0.5, "lfoTarget": 2, "lfoRate": 13, "lfoDepth": 15,
+        "delayTime": 130, "delayFeedback": 40, "delayMix": 15, "delayMod": 20, "reverbSize": 25, "reverbDamp": 60,
+        "reverbMix": 15, "width": 110
+      }
+    },
+    {
+      "name": "Diesel Moth",
+      "category": "Machine",
+      "description": "A grinding flutter with a rapidly choked tail, like a small engine with wings caught in it.",
+      "params": {
+        "wave": 2, "pitch": 92, "pitchEnv": 18, "pitchTime": 0.25, "partialRatio": 4.3, "partialMix": 45,
+        "fmRatio": 3.1, "fmAmount": 65, "fmFeedback": 60, "fmDecay": 0.4, "ringAmount": 65, "ringRatio": 6.75,
+        "noiseAmount": 25, "noiseTone": 70, "fold": 60, "filterMode": 1, "cutoff": 1100, "resonance": 65,
+        "filterEnv": 40, "filterDecay": 0.3, "combTune": 370, "combFeedback": 88, "combMix": 70, "drive": 45,
+        "crush": 40, "decimate": 30, "ampAttack": 0.01, "ampHold": 0.12, "ampDecay": 0.9, "level": -4,
+        "lfoTarget": 4, "lfoRate": 17, "lfoDepth": 60, "delayTime": 95, "delayFeedback": 65, "delayMix": 30,
+        "delayMod": 25, "reverbSize": 30, "reverbMix": 25, "width": 150
+      }
+    },
+    {
+      "name": "Tape Guillotine",
+      "category": "Machine",
+      "description": "A chopped, gated burst of bit-crushed debris. Short, violent and full of aliasing.",
+      "params": {
+        "wave": 3, "pitch": 240, "pitchEnv": 12, "pitchTime": 0.015, "partialRatio": 1.5, "partialMix": 20,
+        "fmRatio": 7, "fmAmount": 50, "fmFeedback": 70, "fmDecay": 0.05, "ringAmount": 30, "ringRatio": 2.5,
+        "noiseAmount": 45, "noiseTone": 80, "fold": 80, "filterMode": 2, "cutoff": 600, "resonance": 45,
+        "filterEnv": -50, "filterDecay": 0.03, "combTune": 600, "combFeedback": 65, "combMix": 35, "drive": 80,
+        "crush": 80, "decimate": 70, "ampAttack": 0.0005, "ampDecay": 0.18, "level": -4, "delayTime": 55,
+        "delayFeedback": 55, "delayMix": 25, "delayMod": 60, "reverbSize": 15, "reverbMix": 8, "width": 140
+      }
+    },
+    {
+      "name": "Tenement Lift",
+      "category": "Machine",
+      "description": "A slow, moaning machine drone that rises out of a low room and never quite settles.",
+      "params": {
+        "wave": 1, "pitch": 60, "pitchEnv": 24, "pitchTime": 0.9, "partialRatio": 1.25, "partialMix": 40,
+        "fmRatio": 0.5, "fmAmount": 30, "fmFeedback": 20, "fmDecay": 1.2, "ringAmount": 25, "ringRatio": 0.333,
+        "noiseAmount": 20, "noiseTone": 20, "fold": 35, "cutoff": 420, "resonance": 70, "filterEnv": 50,
+        "filterDecay": 1.0, "combTune": 95, "combFeedback": 90, "combMix": 60, "drive": 35, "crush": 20,
+        "ampAttack": 0.35, "ampHold": 0.4, "ampDecay": 2.2, "level": -5, "lfoTarget": 1, "lfoRate": 0.4,
+        "lfoDepth": 12, "delayTime": 480, "delayFeedback": 60, "delayMix": 35, "delayMod": 80, "reverbSize": 78,
+        "reverbDamp": 30, "reverbPre": 90, "reverbMix": 40, "width": 170
+      }
+    },
+    {
+      "name": "Mercury Drip",
+      "category": "Liquid",
+      "description": "A bright, rounded droplet. The pitch snaps upward into a pitched metallic echo.",
+      "params": {
+        "pitch": 520, "pitchEnv": 30, "pitchTime": 0.035, "partialRatio": 2.76, "partialMix": 25, "fmRatio": 2.4,
+        "fmAmount": 20, "fmFeedback": 15, "fmDecay": 0.05, "ringAmount": 10, "ringRatio": 1.5, "noiseAmount": 8,
+        "noiseTone": 45, "filterMode": 1, "cutoff": 900, "resonance": 65, "filterEnv": 65, "filterDecay": 0.08,
+        "combTune": 650, "combFeedback": 60, "combMix": 50, "drive": 10, "ampAttack": 0.001, "ampDecay": 0.22,
+        "delayTime": 210, "delayFeedback": 45, "delayMix": 25, "delayMod": 80, "reverbSize": 35, "reverbMix": 25,
+        "width": 140
+      }
+    },
+    {
+      "name": "Bubble Vat",
+      "category": "Liquid",
+      "description": "Thick, rounded pops that stretch into rubbery bubbles under a slow filter wobble.",
+      "params": {
+        "wave": 1, "pitch": 240, "pitchEnv": 24, "pitchTime": 0.12, "partialRatio": 1.75, "partialMix": 35,
+        "fmRatio": 0.5, "fmAmount": 25, "fmFeedback": 30, "fmDecay": 0.2, "ringAmount": 40, "ringRatio": 0.375,
+        "noiseAmount": 30, "noiseTone": 20, "fold": 15, "filterMode": 1, "cutoff": 620, "resonance": 60,
+        "filterEnv": 40, "filterDecay": 0.25, "combTune": 310, "combFeedback": 86, "combMix": 65, "drive": 20,
+        "crush": 25, "ampAttack": 0.008, "ampHold": 0.03, "ampDecay": 0.55, "lfoTarget": 2, "lfoRate": 3.1,
+        "lfoDepth": 30, "delayTime": 290, "delayFeedback": 70, "delayMix": 35, "delayMod": 65, "reverbSize": 55,
+        "reverbDamp": 30, "reverbPre": 25, "reverbMix": 35, "width": 160
+      }
+    },
+    {
+      "name": "Reverse Rain",
+      "category": "Liquid",
+      "description": "A rising, breathy swell. Feels like a reversed recording of rain hitting a resonant pipe.",
+      "params": {
+        "wave": 4, "pitch": 700, "pitchEnv": -36, "pitchTime": 0.5, "pulseWidth": 70, "partialRatio": 0.5,
+        "partialMix": 25, "fmRatio": 1.0, "fmAmount": 25, "fmFeedback": 10, "fmDecay": 0.6, "ringAmount": 35,
+        "ringRatio": 0.5, "noiseAmount": 75, "noiseTone": 65, "fold": 35, "filterMode": 1, "cutoff": 2800,
+        "resonance": 70, "filterEnv": 30, "filterDecay": 0.7, "combTune": 1200, "combFeedback": 60, "combMix": 50,
+        "drive": 25, "crush": 20, "decimate": 10, "ampAttack": 0.45, "ampHold": 0.12, "ampDecay": 1.1,
+        "level": -4, "lfoTarget": 2, "lfoRate": 0.9, "lfoDepth": 35, "delayTime": 380, "delayFeedback": 55,
+        "delayMix": 30, "delayMod": 90, "reverbSize": 70, "reverbDamp": 25, "reverbPre": 60, "reverbMix": 45,
+        "width": 190
+      }
+    },
+    {
+      "name": "Oil Slick",
+      "category": "Liquid",
+      "description": "A thick, sliding low-mid wobble with a syrupy delay tail.",
+      "params": {
+        "wave": 2, "pitch": 110, "pitchEnv": -12, "pitchTime": 0.4, "partialRatio": 1.335, "partialMix": 40,
+        "fmRatio": 0.75, "fmAmount": 30, "fmFeedback": 25, "fmDecay": 0.8, "ringAmount": 45, "ringRatio": 0.25,
+        "noiseAmount": 15, "noiseTone": 30, "fold": 30, "cutoff": 1200, "resonance": 55, "filterEnv": 60,
+        "filterDecay": 0.6, "combTune": 260, "combFeedback": 85, "combMix": 55, "drive": 35, "crush": 35,
+        "decimate": 25, "ampAttack": 0.08, "ampHold": 0.15, "ampDecay": 1.6, "level": -4, "lfoTarget": 1,
+        "lfoRate": 1.7, "lfoDepth": 8, "delayTime": 450, "delayFeedback": 72, "delayMix": 25, "delayMod": 75,
+        "reverbSize": 60, "reverbDamp": 45, "reverbPre": 30, "reverbMix": 35, "width": 160
+      }
+    },
+    {
+      "name": "Glass Fang",
+      "category": "Mineral",
+      "description": "A hard, glassy FM chime with a thin high partial and a bright comb edge.",
+      "params": {
+        "pitch": 1300, "partialRatio": 2.76, "partialMix": 45, "fmRatio": 3.5, "fmAmount": 55, "fmFeedback": 25,
+        "fmDecay": 0.3, "ringAmount": 35, "ringRatio": 5.4, "noiseAmount": 5, "noiseTone": 80, "fold": 15,
+        "filterMode": 2, "cutoff": 500, "resonance": 40, "filterEnv": 30, "filterDecay": 0.2, "combTune": 1650,
+        "combFeedback": 65, "combMix": 45, "drive": 10, "ampAttack": 0.001, "ampDecay": 0.65, "lfoTarget": 1,
+        "lfoRate": 6.2, "lfoDepth": 6, "delayTime": 70, "delayFeedback": 40, "delayMix": 20, "delayMod": 50,
+        "reverbSize": 50, "reverbDamp": 30, "reverbMix": 30, "width": 150
+      }
+    },
+    {
+      "name": "Shale Bell",
+      "category": "Mineral",
+      "description": "A cracked, low bell made of inharmonic partials and a long, slowly folding comb.",
+      "params": {
+        "wave": 1, "pitch": 310, "pitchEnv": 7, "pitchTime": 0.1, "partialRatio": 2.75, "partialMix": 55,
+        "fmRatio": 4.2, "fmAmount": 40, "fmFeedback": 45, "fmDecay": 0.5, "ringAmount": 60, "ringRatio": 3.71,
+        "noiseAmount": 10, "noiseTone": 40, "fold": 25, "filterMode": 1, "cutoff": 1600, "resonance": 55,
+        "filterEnv": 20, "filterDecay": 0.4, "combTune": 440, "combFeedback": 82, "combMix": 60, "drive": 20,
+        "ampHold": 0.02, "ampDecay": 1.4, "level": -4, "lfoTarget": 3, "lfoRate": 2.2, "lfoDepth": 30,
+        "delayTime": 240, "delayFeedback": 55, "delayMix": 22, "delayMod": 35, "reverbSize": 68, "reverbDamp": 35,
+        "reverbPre": 20, "reverbMix": 35, "width": 140
+      }
+    },
+    {
+      "name": "Quartz Cough",
+      "category": "Mineral",
+      "description": "A dry, stony cough. Very short, bright and brittle, with a tiny stone-chip echo.",
+      "params": {
+        "wave": 4, "pitch": 410, "pitchEnv": 18, "pitchTime": 0.025, "pulseWidth": 35, "partialRatio": 5.1,
+        "partialMix": 30, "fmRatio": 2.2, "fmAmount": 35, "fmFeedback": 55, "fmDecay": 0.06, "ringAmount": 25,
+        "ringRatio": 1.8, "noiseAmount": 45, "noiseTone": 75, "fold": 40, "filterMode": 1, "cutoff": 2100,
+        "resonance": 70, "filterEnv": 55, "filterDecay": 0.05, "combTune": 780, "combFeedback": 70, "combMix": 45,
+        "drive": 45, "crush": 50, "ampAttack": 0.0005, "ampDecay": 0.2, "delayTime": 40, "delayFeedback": 30,
+        "delayMix": 10, "delayMod": 20, "reverbSize": 25, "reverbDamp": 60, "reverbMix": 10
+      }
+    },
+    {
+      "name": "Mica Splinter",
+      "category": "Mineral",
+      "description": "A tiny, razor-bright shard: high FM, hard ring modulation and heavy sample-rate reduction.",
+      "params": {
+        "wave": 3, "pitch": 1900, "pitchEnv": 36, "pitchTime": 0.02, "partialRatio": 6.3, "partialMix": 50,
+        "fmRatio": 7.9, "fmAmount": 65, "fmFeedback": 50, "fmDecay": 0.04, "ringAmount": 40, "ringRatio": 8.25,
+        "noiseAmount": 35, "noiseTone": 90, "fold": 65, "filterMode": 2, "cutoff": 1500, "resonance": 50,
+        "filterEnv": 60, "filterDecay": 0.04, "combTune": 1400, "combFeedback": 55, "combMix": 30, "drive": 55,
+        "crush": 70, "decimate": 60, "ampAttack": 0.0005, "ampDecay": 0.12, "level": -4, "delayTime": 28,
+        "delayFeedback": 55, "delayMix": 20, "delayMod": 80, "reverbSize": 30, "reverbDamp": 30, "reverbMix": 20,
+        "width": 180
+      }
+    },
+    {
+      "name": "Lost Modem",
+      "category": "Signal",
+      "description": "A data chirp from a machine that forgot its protocol. High FM, ring mod and rapid pitch blips.",
+      "params": {
+        "wave": 4, "pitch": 1200, "pitchEnv": 48, "pitchTime": 0.03, "pulseWidth": 50, "partialRatio": 1.5,
+        "partialMix": 30, "fmRatio": 8.5, "fmAmount": 70, "fmFeedback": 40, "fmDecay": 0.08, "ringAmount": 65,
+        "ringRatio": 2.88, "noiseAmount": 20, "noiseTone": 85, "fold": 45, "filterMode": 1, "cutoff": 3200,
+        "resonance": 65, "filterEnv": 60, "filterDecay": 0.07, "combTune": 1900, "combFeedback": 60, "combMix": 35,
+        "drive": 35, "crush": 55, "decimate": 50, "ampAttack": 0.0005, "ampHold": 0.01, "ampDecay": 0.2,
+        "level": -4, "lfoTarget": 1, "lfoRate": 11, "lfoDepth": 25, "delayTime": 32, "delayFeedback": 55,
+        "delayMix": 25, "delayMod": 75, "reverbSize": 20, "reverbDamp": 20, "reverbMix": 15, "width": 140
+      }
+    },
+    {
+      "name": "Static Pidgin",
+      "category": "Signal",
+      "description": "Noise chopped into syllables by a fast tremolo, then pushed through comb and decimation.",
+      "params": {
+        "wave": 1, "pitch": 260, "partialMix": 20, "fmRatio": 6, "fmAmount": 45, "fmFeedback": 60, "fmDecay": 0.2,
+        "ringAmount": 50, "ringRatio": 7.5, "noiseAmount": 85, "noiseTone": 80, "fold": 55, "filterMode": 1,
+        "cutoff": 1700, "resonance": 45, "filterEnv": 20, "filterDecay": 0.3, "combTune": 530, "combFeedback": 75,
+        "combMix": 40, "drive": 50, "crush": 60, "decimate": 65, "ampAttack": 0.01, "ampHold": 0.05,
+        "ampDecay": 0.55, "level": -4, "lfoTarget": 4, "lfoRate": 21, "lfoDepth": 85, "delayTime": 65,
+        "delayFeedback": 65, "delayMix": 30, "delayMod": 50, "reverbSize": 30, "reverbDamp": 30, "reverbMix": 15,
+        "width": 160
+      }
+    },
+    {
+      "name": "Fax From Hell",
+      "category": "Signal",
+      "description": "A slowly rising screech of crushed sawtooth, smeared into stereo by a wobbling delay.",
+      "params": {
+        "wave": 2, "pitch": 620, "pitchEnv": -24, "pitchTime": 0.5, "partialRatio": 1.41, "partialMix": 35,
+        "fmRatio": 4.8, "fmAmount": 45, "fmFeedback": 25, "fmDecay": 0.4, "ringAmount": 30, "ringRatio": 6.1,
+        "noiseAmount": 25, "noiseTone": 70, "fold": 55, "filterMode": 2, "cutoff": 800, "resonance": 60,
+        "filterEnv": 45, "filterDecay": 0.5, "combTune": 1050, "combFeedback": 70, "combMix": 35, "drive": 70,
+        "crush": 75, "decimate": 45, "ampAttack": 0.02, "ampHold": 0.2, "ampDecay": 0.8, "level": -4,
+        "lfoTarget": 1, "lfoRate": 0.7, "lfoDepth": 18, "delayTime": 200, "delayFeedback": 70, "delayMix": 30,
+        "delayMod": 85, "reverbSize": 55, "reverbDamp": 40, "reverbPre": 25, "reverbMix": 30, "width": 190
+      }
+    },
+    {
+      "name": "Clock Error",
+      "category": "Signal",
+      "description": "A tiny digital tick molested by a 28 Hz tremolo, a comb and a fast metallic delay.",
+      "params": {
+        "wave": 4, "pitch": 320, "pitchEnv": 30, "pitchTime": 0.01, "pulseWidth": 12, "partialRatio": 0.5,
+        "partialMix": 20, "fmRatio": 1.25, "fmAmount": 40, "fmFeedback": 35, "fmDecay": 0.03, "ringAmount": 75,
+        "ringRatio": 1.0, "noiseAmount": 35, "noiseTone": 85, "fold": 60, "filterMode": 1, "cutoff": 2600,
+        "resonance": 80, "filterEnv": 20, "filterDecay": 0.02, "combTune": 900, "combFeedback": 80, "combMix": 45,
+        "drive": 50, "crush": 45, "decimate": 40, "ampAttack": 0.0005, "ampDecay": 0.08, "lfoTarget": 4,
+        "lfoRate": 28, "lfoDepth": 70, "delayTime": 21, "delayFeedback": 70, "delayMix": 28, "delayMod": 90,
+        "reverbSize": 20, "reverbDamp": 30, "reverbMix": 12, "width": 130
+      }
+    },
+    {
+      "name": "Ghost Felt",
+      "category": "Phantom",
+      "description": "A soft, airy swell with a long tail. The attack is slowed so the noise and comb creep in.",
+      "params": {
+        "wave": 1, "pitch": 220, "pitchEnv": 5, "pitchTime": 0.8, "partialRatio": 1.5, "partialMix": 25,
+        "fmRatio": 1.5, "fmAmount": 15, "fmDecay": 0.7, "ringAmount": 20, "ringRatio": 0.75, "noiseAmount": 65,
+        "noiseTone": 30, "fold": 15, "cutoff": 800, "resonance": 35, "filterEnv": 40, "filterDecay": 1.2,
+        "combTune": 220, "combFeedback": 65, "combMix": 40, "drive": 10, "ampAttack": 0.45, "ampHold": 0.25,
+        "ampDecay": 1.8, "level": -6, "lfoTarget": 2, "lfoRate": 0.6, "lfoDepth": 25, "delayTime": 400,
+        "delayFeedback": 45, "delayMix": 15, "delayMod": 70, "reverbSize": 82, "reverbDamp": 30, "reverbPre": 60,
+        "reverbMix": 45, "width": 180
+      }
+    },
+    {
+      "name": "Hollow Choir",
+      "category": "Phantom",
+      "description": "A huge, formant-like hum with slow filter motion and a distant, cathedral-sized space.",
+      "params": {
+        "wave": 4, "pitch": 330, "pitchEnv": -7, "pitchTime": 0.5, "pulseWidth": 65, "partialRatio": 3.02,
+        "partialMix": 45, "fmRatio": 1.01, "fmAmount": 20, "fmFeedback": 10, "fmDecay": 0.9, "ringAmount": 35,
+        "ringRatio": 0.502, "noiseAmount": 25, "noiseTone": 35, "fold": 25, "filterMode": 1, "cutoff": 950,
+        "resonance": 70, "filterEnv": 30, "filterDecay": 1.4, "combTune": 330, "combFeedback": 82, "combMix": 50,
+        "drive": 15, "ampAttack": 0.25, "ampHold": 0.35, "ampDecay": 2.2, "level": -6, "lfoTarget": 2,
+        "lfoRate": 0.35, "lfoDepth": 35, "delayTime": 430, "delayFeedback": 55, "delayMix": 20, "delayMod": 60,
+        "reverbSize": 88, "reverbDamp": 25, "reverbPre": 80, "reverbMix": 40, "width": 190
+      }
+    },
+    {
+      "name": "Slow Signal",
+      "category": "Phantom",
+      "description": "A slow sine/FM transmission that folds and breathes through a long delay.",
+      "params": {
+        "pitch": 196, "pitchEnv": -5, "pitchTime": 0.9, "partialRatio": 2.01, "partialMix": 30, "fmRatio": 2.0,
+        "fmAmount": 25, "fmFeedback": 20, "fmDecay": 1.1, "ringAmount": 35, "ringRatio": 1.5, "noiseAmount": 10,
+        "noiseTone": 35, "fold": 30, "cutoff": 1300, "resonance": 55, "filterEnv": 45, "filterDecay": 1.5,
+        "combTune": 196, "combFeedback": 88, "combMix": 45, "drive": 20, "crush": 10, "ampAttack": 0.6,
+        "ampHold": 0.3, "ampDecay": 2.6, "level": -6, "lfoTarget": 3, "lfoRate": 0.27, "lfoDepth": 40,
+        "delayTime": 500, "delayFeedback": 60, "delayMix": 25, "delayMod": 80, "reverbSize": 90, "reverbDamp": 30,
+        "reverbPre": 120, "reverbMix": 45, "width": 170
+      }
+    },
+    {
+      "name": "Breath Room",
+      "category": "Phantom",
+      "description": "Almost pure noise, combed into a ghostly room tone and stretched over several seconds.",
+      "params": {
+        "pitch": 200, "noiseAmount": 95, "noiseTone": 35, "filterMode": 1, "cutoff": 500, "resonance": 60,
+        "filterEnv": 55, "filterDecay": 0.8, "combTune": 160, "combFeedback": 90, "combMix": 60, "drive": 15,
+        "crush": 15, "ampAttack": 0.2, "ampHold": 0.5, "ampDecay": 2.0, "level": -6, "lfoTarget": 2,
+        "lfoRate": 0.18, "lfoDepth": 45, "delayTime": 600, "delayFeedback": 70, "delayMix": 20, "delayMod": 75,
+        "reverbSize": 92, "reverbDamp": 20, "reverbPre": 100, "reverbMix": 50, "width": 200
+      }
+    },
+    {
+      "name": "Rubber Log",
+      "category": "Percussive",
+      "description": "A bouncy, pitched thud with just enough comb to feel like rubber stretched over a log.",
+      "params": {
+        "wave": 1, "pitch": 85, "pitchEnv": 30, "pitchTime": 0.09, "partialMix": 20, "fmRatio": 1.0, "fmAmount": 15,
+        "fmDecay": 0.15, "ringAmount": 10, "ringRatio": 1.5, "noiseAmount": 15, "noiseTone": 25, "fold": 25,
+        "cutoff": 1400, "resonance": 55, "filterEnv": 40, "filterDecay": 0.15, "combTune": 170, "combFeedback": 75,
+        "combMix": 45, "drive": 25, "crush": 10, "ampHold": 0.03, "ampDecay": 0.35, "lfoTarget": 2, "lfoRate": 4.5,
+        "lfoDepth": 15, "delayTime": 100, "delayFeedback": 35, "delayMix": 10, "delayMod": 40, "reverbSize": 25,
+        "reverbMix": 15, "width": 110
+      }
+    },
+    {
+      "name": "Cardboard Gong",
+      "category": "Percussive",
+      "description": "A boxy, corrugated sheet of sound with a slow fold and an oversized paper tail.",
+      "params": {
+        "wave": 2, "pitch": 130, "pitchEnv": 12, "pitchTime": 0.25, "partialRatio": 2.76, "partialMix": 40,
+        "fmRatio": 0.5, "fmAmount": 25, "fmFeedback": 20, "fmDecay": 0.5, "ringAmount": 30, "ringRatio": 2.76,
+        "noiseAmount": 35, "noiseTone": 30, "fold": 55, "filterMode": 1, "cutoff": 650, "resonance": 65,
+        "filterEnv": 35, "filterDecay": 0.6, "combTune": 320, "combFeedback": 90, "combMix": 65, "drive": 35,
+        "crush": 30, "ampAttack": 0.008, "ampHold": 0.08, "ampDecay": 1.2, "level": -4, "lfoTarget": 3,
+        "lfoRate": 1.2, "lfoDepth": 30, "delayTime": 180, "delayFeedback": 65, "delayMix": 25, "delayMod": 60,
+        "reverbSize": 65, "reverbDamp": 40, "reverbPre": 20, "reverbMix": 35, "width": 160
+      }
+    },
+    {
+      "name": "Slap Fossil",
+      "category": "Percussive",
+      "description": "A sharp, hollow slap with a brittle mid and a short, stony echo.",
+      "params": {
+        "wave": 4, "pitch": 410, "pitchEnv": 36, "pitchTime": 0.02, "pulseWidth": 20, "partialRatio": 3.3,
+        "partialMix": 25, "fmRatio": 2.5, "fmAmount": 45, "fmFeedback": 40, "fmDecay": 0.04, "ringAmount": 30,
+        "ringRatio": 2.1, "noiseAmount": 55, "noiseTone": 65, "fold": 45, "filterMode": 1, "cutoff": 1900,
+        "resonance": 75, "filterEnv": 45, "filterDecay": 0.04, "combTune": 760, "combFeedback": 80, "combMix": 50,
+        "drive": 55, "crush": 35, "ampAttack": 0.0005, "ampHold": 0.01, "ampDecay": 0.16, "delayTime": 45,
+        "delayFeedback": 45, "delayMix": 15, "delayMod": 30, "reverbSize": 30, "reverbDamp": 50, "reverbMix": 18,
+        "width": 120
+      }
+    },
+    {
+      "name": "Tin Tooth",
+      "category": "Percussive",
+      "description": "A tiny metallic tick with a bright ring and a wire-thin comb.",
+      "params": {
+        "wave": 3, "pitch": 780, "pitchEnv": 24, "pitchTime": 0.02, "partialRatio": 2.21, "partialMix": 50,
+        "fmRatio": 3.3, "fmAmount": 45, "fmFeedback": 35, "fmDecay": 0.06, "ringAmount": 40, "ringRatio": 4.7,
+        "noiseAmount": 20, "noiseTone": 80, "fold": 35, "filterMode": 2, "cutoff": 900, "resonance": 50,
+        "filterEnv": 30, "filterDecay": 0.05, "combTune": 1450, "combFeedback": 65, "combMix": 35, "drive": 30,
+        "crush": 25, "ampAttack": 0.0005, "ampDecay": 0.14, "level": -4, "lfoTarget": 3, "lfoRate": 14,
+        "lfoDepth": 20, "delayTime": 65, "delayFeedback": 50, "delayMix": 18, "delayMod": 65, "reverbSize": 35,
+        "reverbDamp": 30, "reverbMix": 22, "width": 140
+      }
+    }
+  ]
+}

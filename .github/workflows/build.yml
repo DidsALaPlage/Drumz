@@ -1,0 +1,39 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows x64
+    runs-on: windows-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Check out Drumz
+        uses: actions/checkout@v4
+
+      - name: Check out JUCE 7.0.5
+        uses: actions/checkout@v4
+        with:
+          repository: juce-framework/JUCE
+          ref: 7.0.5
+          path: JUCE
+
+      - name: Build and run tests
+        shell: pwsh
+        run: .\build.cmd -RunTests
+
+      - name: Upload Windows app
+        uses: actions/upload-artifact@v4
+        with:
+          name: Drumz-Windows-x64
+          path: dist/Drumz.exe
+          if-no-files-found: error
+          retention-days: 14

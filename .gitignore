@@ -1,0 +1,35 @@
+# Build output
+/build/
+/dist/
+/out/
+*.log
+
+# JUCE checkout (clone it locally; it is not vendored into this repo)
+/JUCE/
+
+# Local/portable app data used while testing
+/.localdata/
+/drumz-init-debug.txt
+/panel-debug.txt
+
+# Scratch screenshots from UI work
+/ui-*.png
+/crop-*.png
+/check-*.png
+
+# Visual Studio / CMake / editor user files
+/.vs/
+/.idea/
+/.vscode/
+CMakeUserPresets.json
+*.user
+*.suo
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.opendb
+
+# OS junk
+.DS_Store
+Thumbs.db
+Desktop.ini
