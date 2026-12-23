@@ -1,15 +1,24 @@
 # Drumz — Percussion Lab
 
 **A native desktop percussion synthesizer for strange one-shot sounds.**  
+Built for making kits for the Roland TR-8S, SP-404 and other hardware samplers.  
 Deep synthesis, live auditioning, no samples, no browser.
 
 ![Drumz screenshot](docs/screenshot.png)
 
-Drumz is a C++/JUCE standalone instrument built around one deliberately broad synthesis voice.
-Instead of cloning a classic drum machine, it gives you a large set of interacting ways to make
-bodies, chirps, bells, creatures, machines and digital debris — then renders those sounds to
-sampler-ready WAV files. Loudness matching keeps patches in the same perceptual ballpark both while
-you audition them and when you export them.
+Drumz is a C++/JUCE standalone instrument for making **sample kits from scratch**. It skips the
+sample-pack library and gives you one deliberately broad synthesis voice: start with a body, a
+chirp, a bell, a creature, a machine or some digital debris, shape it live while it rings, and
+render it to a sampler-ready WAV.
+
+It is designed around the way hardware drum machines and samplers actually work. Dial in a sound,
+hit **+ ADD CURRENT**, repeat until the kit is full, then use **EXPORT LIST...** to render the whole
+queue to one folder in a single pass. Samples are trimmed automatically, loudness-matched, given
+unique filenames (optionally under a generated base name), and exported as plain WAVs. Need 11
+sounds for a TR-8S kit? Queue 11 and export. Want a fuller bank for the SP-404? Keep adding — the
+list has no fixed limit.
+
+The sequencer is only there to audition sounds. The kit is the point.
 
 > **Built entirely with DeepSeek.** Drumz is a completely vibe-coded project: DeepSeek generated the
 > application code, factory presets and documentation under human direction, while the project
