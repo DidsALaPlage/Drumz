@@ -11,12 +11,18 @@ bodies, chirps, bells, creatures, machines and digital debris — then renders t
 sampler-ready WAV files. Loudness matching keeps patches in the same perceptual ballpark both while
 you audition them and when you export them.
 
+> **Built entirely with DeepSeek.** Drumz is a completely vibe-coded project: DeepSeek generated the
+> application code, factory presets and documentation under human direction, while the project
+> author provided the requirements, feedback and testing. DeepSeek is not affiliated with this
+> project and has not endorsed it.
+
 ---
 
 ## Quick start
 
-1. Get a build: download the latest Windows x64 release from the repository's **Releases** page,
-   grab the `Drumz-Windows-x64` artifact from **Actions**, or build from source (see
+1. Get a build: download the latest Windows x64 files from the
+   [Releases page](https://github.com/DidsALaPlage/Drumz/releases/latest), grab the
+   `Drumz-Windows-x64` artifact from **Actions**, or build from source (see
    [Building from source](#building-from-source)). Then run `Drumz.exe`.
 2. Click **TRIGGER** or press **`T`**. Turn a knob and keep listening: **AUTO AUDITION** fires a
    fresh hit once you pause.
