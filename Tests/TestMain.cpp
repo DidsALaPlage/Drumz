@@ -933,6 +933,43 @@ void testTransients()
 
         check (differs, "transient type changes the voice: " + juce::String (type));
     }
+
+    auto masked = drumz::makeDefaultSnapshot();
+    masked[static_cast<size_t> (drumz::ParamId::cutoff)] = 40.0f;
+    masked[static_cast<size_t> (drumz::ParamId::resonance)] = 90.0f;
+    masked[static_cast<size_t> (drumz::ParamId::ampAttack)] = 0.30f;
+    masked[static_cast<size_t> (drumz::ParamId::ampDecay)] = 0.08f;
+    masked[static_cast<size_t> (drumz::ParamId::fold)] = 100.0f;
+    masked[static_cast<size_t> (drumz::ParamId::drive)] = 100.0f;
+    masked[static_cast<size_t> (drumz::ParamId::crush)] = 100.0f;
+    masked[static_cast<size_t> (drumz::ParamId::decimate)] = 100.0f;
+    auto maskedWet = masked;
+    maskedWet[static_cast<size_t> (drumz::ParamId::transientType)] = 1.0f;
+    maskedWet[static_cast<size_t> (drumz::ParamId::transientLevel)] = 70.0f;
+
+    const auto maskedDryAudio = drumz::renderOneShot (masked, 48000.0, 0.5);
+    const auto maskedWetAudio = drumz::renderOneShot (maskedWet, 48000.0, 0.5);
+    bool maskedDiffers = false;
+    for (int i = 0; i < maskedDryAudio.getNumSamples() && ! maskedDiffers; ++i)
+        maskedDiffers = std::abs (maskedDryAudio.getSample (0, i) - maskedWetAudio.getSample (0, i)) > 0.05f;
+    check (maskedDiffers, "transient stays audible with heavy filter, amp and shape settings");
+
+    juce::Random sectionRandom (0x0c1a55e5);
+    bool sectionAlwaysActive = true;
+    for (int i = 0; i < 24; ++i)
+    {
+        const auto randomised = drumz::randomiseSection (drumz::makeDefaultSnapshot(), drumz::ParamSection::transient,
+                                                         sectionRandom);
+        if (randomised[static_cast<size_t> (drumz::ParamId::transientType)] < 0.5f)
+            sectionAlwaysActive = false;
+    }
+    check (sectionAlwaysActive, "RAND in the transient section always enables a transient");
+
+    auto offBase = drumz::makeDefaultSnapshot();
+    offBase[static_cast<size_t> (drumz::ParamId::transientType)] = 0.0f;
+    const auto offMutated = drumz::mutateSection (offBase, drumz::ParamSection::transient, sectionRandom, 0.15f);
+    check (offMutated[static_cast<size_t> (drumz::ParamId::transientType)] > 0.5f,
+           "MUTATE in the transient section switches on a transient when it was off");
 }
 
 void testRandomizer()

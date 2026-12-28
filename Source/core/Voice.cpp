@@ -362,35 +362,6 @@ float DrumVoice::renderSource (float lfo) noexcept
 
     auto source = carrier * (1.0f - noiseAmount) + noise * noiseAmount;
 
-    // Sampled transient layer. The bank is preloaded before the audio device starts;
-    // this path only reads immutable vectors and advances a read position.
-    if (params.transientType > 0)
-    {
-        const auto& bank = transientBank();
-        const auto bankIndex = params.transientType - 1;
-        if (bankIndex >= 0 && bankIndex < static_cast<int> (bank.size()))
-        {
-            const auto& sample = bank[static_cast<size_t> (bankIndex)];
-            if (! sample.samples.empty() && sample.sampleRate > 0.0)
-            {
-                const auto step = (sample.sampleRate / sampleRate)
-                                  * std::pow (2.0, static_cast<double> (params.transientTune) / 12.0);
-                if (transientPosition >= 0.0 && transientPosition < static_cast<double> (sample.samples.size()))
-                {
-                    const auto i0 = static_cast<size_t> (transientPosition);
-                    const auto i1 = juce::jmin (i0 + 1, sample.samples.size() - 1);
-                    const auto frac = static_cast<float> (transientPosition - static_cast<double> (i0));
-                    const auto sampleValue = sample.samples[i0] * (1.0f - frac) + sample.samples[i1] * frac;
-                    const auto level = juce::jlimit (0.0f, 1.0f, params.transientLevel * 0.01f);
-                    const auto decay = juce::jmax (0.003f, params.transientDecay);
-                    const auto envelope = std::exp (-static_cast<float> (t) / decay);
-                    source += sampleValue * level * envelope;
-                }
-                transientPosition += step;
-            }
-        }
-    }
-
     // Wavefold. A tiny amount is bypassed so FOLD at 0 is completely clean.
     auto foldAmount = params.fold * 0.01f;
     if (params.lfoTarget == 3)
@@ -401,6 +372,40 @@ float DrumVoice::renderSource (float lfo) noexcept
         source = foldIntoUnity (source * (1.0f + foldAmount * 15.0f));
 
     return source;
+}
+
+float DrumVoice::renderTransient() noexcept
+{
+    if (params.transientType <= 0)
+        return 0.0f;
+
+    const auto& bank = transientBank();
+    const auto bankIndex = params.transientType - 1;
+    if (bankIndex < 0 || bankIndex >= static_cast<int> (bank.size()))
+        return 0.0f;
+
+    const auto& sample = bank[static_cast<size_t> (bankIndex)];
+    if (sample.samples.empty() || sample.sampleRate <= 0.0)
+        return 0.0f;
+
+    const auto step = (sample.sampleRate / sampleRate)
+                      * std::pow (2.0, static_cast<double> (params.transientTune) / 12.0);
+
+    float result = 0.0f;
+    if (transientPosition >= 0.0 && transientPosition < static_cast<double> (sample.samples.size()))
+    {
+        const auto i0 = static_cast<size_t> (transientPosition);
+        const auto i1 = juce::jmin (i0 + 1, sample.samples.size() - 1);
+        const auto frac = static_cast<float> (transientPosition - static_cast<double> (i0));
+        const auto sampleValue = sample.samples[i0] * (1.0f - frac) + sample.samples[i1] * frac;
+        const auto level = juce::jlimit (0.0f, 1.0f, params.transientLevel * 0.01f);
+        const auto decay = juce::jmax (0.003f, params.transientDecay);
+        const auto envelope = std::exp (-static_cast<float> (t) / decay);
+        result = sampleValue * level * envelope;
+    }
+
+    transientPosition += step;
+    return result;
 }
 
 float DrumVoice::applyFilter (float input, float lfo) noexcept
@@ -637,7 +642,10 @@ void DrumVoice::renderSample (float& outL, float& outR) noexcept
     if (params.lfoTarget == 4)
         amp *= 1.0f - 0.5f * juce::jlimit (0.0f, 1.0f, params.lfoDepth * 0.01f) * (1.0f - lfo);
 
-    float shaped = 0.0f;
+    // The sampled transient is a parallel attack layer after the synth's filter,
+    // amp and shape stages, so it stays audible even when the procedural voice is
+    // heavily filtered, folded, crushed or slowed down. It joins before delay/reverb.
+    auto shaped = 0.0f;
     if (! ampFinished)
     {
         auto source = renderSource (lfo);
@@ -645,6 +653,8 @@ void DrumVoice::renderSample (float& outL, float& outR) noexcept
         auto combined = applyComb (filtered);
         shaped = applyShape (combined * amp);
     }
+
+    shaped += renderTransient();
 
     float l = 0.0f;
     float r = 0.0f;

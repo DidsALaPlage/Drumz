@@ -151,16 +151,16 @@ void randomiseSpaceInPlace (ParamSnapshot& s, juce::Random& rng)
     setActual (s, ParamId::width, chance (rng, 0.70f) ? 100.0f : between (rng, 20.0f, 190.0f));
 }
 
-void randomiseTransientInPlace (ParamSnapshot& s, juce::Random& rng)
+void randomiseTransientInPlace (ParamSnapshot& s, juce::Random& rng, bool allowOff)
 {
     const auto typeCount = static_cast<int> (specFor (ParamId::transientType).choices.size());
 
-    if (chance (rng, 0.55f))
-        setChoice (s, ParamId::transientType, 1 + rng.nextInt (juce::jmax (1, typeCount - 1)));
-    else
+    if (allowOff && chance (rng, 0.45f))
         setChoice (s, ParamId::transientType, 0);
+    else
+        setChoice (s, ParamId::transientType, 1 + rng.nextInt (juce::jmax (1, typeCount - 1)));
 
-    setActual (s, ParamId::transientLevel, between (rng, 25.0f, 80.0f));
+    setActual (s, ParamId::transientLevel, between (rng, 35.0f, 85.0f));
     setActual (s, ParamId::transientTune, between (rng, -12.0f, 12.0f));
     setActual (s, ParamId::transientDecay, logBetween (rng, 0.015f, 0.22f));
 }
@@ -196,7 +196,7 @@ ParamSnapshot randomiseAll (juce::Random& rng)
     randomiseAmpShapeInPlace (s, rng);
     randomiseMotionInPlace (s, rng);
     randomiseSpaceInPlace (s, rng);
-    randomiseTransientInPlace (s, rng);
+    randomiseTransientInPlace (s, rng, true);
 
     return sanitizeSnapshot (s);
 }
@@ -223,7 +223,7 @@ ParamSnapshot randomiseSection (const ParamSnapshot& current, ParamSection secti
             randomiseSpaceInPlace (s, rng);
             break;
         case ParamSection::transient:
-            randomiseTransientInPlace (s, rng);
+            randomiseTransientInPlace (s, rng, false);
             break;
         default:
             break;
@@ -360,15 +360,18 @@ ParamSnapshot mutateSection (const ParamSnapshot& current, ParamSection section,
         {
             nudgeRandomParams (s, rng, transientCandidates, 2 + rng.nextInt (2), strength);
 
-            if (chance (rng, 0.35f))
+            const auto typeCount = static_cast<int> (specFor (ParamId::transientType).choices.size());
+            const auto current = static_cast<int> (std::round (s[idx (ParamId::transientType)]));
+            if (current == 0 || chance (rng, 0.35f))
             {
-                const auto typeCount = static_cast<int> (specFor (ParamId::transientType).choices.size());
-                const auto current = static_cast<int> (std::round (s[idx (ParamId::transientType)]));
-                const auto replacement = differentChoice (rng, current, typeCount);
+                const auto replacement = current == 0
+                                             ? 1 + rng.nextInt (juce::jmax (1, typeCount - 1))
+                                             : differentChoice (rng, current, typeCount);
                 setChoice (s, ParamId::transientType, replacement);
-                if (replacement != 0 && s[idx (ParamId::transientLevel)] < 8.0f)
-                    setActual (s, ParamId::transientLevel, between (rng, 25.0f, 70.0f));
             }
+
+            if (s[idx (ParamId::transientLevel)] < 8.0f)
+                setActual (s, ParamId::transientLevel, between (rng, 35.0f, 75.0f));
             break;
         }
 

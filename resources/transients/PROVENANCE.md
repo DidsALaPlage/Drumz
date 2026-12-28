@@ -28,7 +28,7 @@ fade-in and 10 ms fade-out. The one 48 kHz source was linearly resampled to
 | `transient_anvil.wav` | `Idiophones/Struck Idiophones/Anvil/Anvil_Hit1_v1_rr1_Mid.wav` | `1fb23c5f9113a9ac8eea21c7fc59f4e3c8baa956c9b74052fef2630f52aeef9b` |
 | `transient_brake.wav` | `Idiophones/Struck Idiophones/Brake Drum/BrakeDrum2_Hammer3_v1_rr1_Mid.wav` | `d646595c33c6dd3c843a097bcd1761a3acd09059aed211920adec0efd005a632` |
 | `transient_shaker.wav` | `Idiophones/Struck Idiophones/Shaker, Small/Mid_Shaker_Slap_rr1.wav` | `793c21eb3afdcd68535b3b1df45a097625fc02f26fb7bc86f1dc5b1e5b28e8db` |
-| `transient_tamb.wav` | `Idiophones/Struck Idiophones/Tambourine 1/Tamb1_Shake_rr1_Mid.wav` | `5876b66d1e8009b3ee884ff3bf52fbc420b44f9ddffffe830b4074d3dfc09924` |
+| `transient_tamb.wav` | `Idiophones/Struck Idiophones/Tambourine 1/Tamb1_Hit_v2_rr1_Mid.wav` | `885ebf1d70f8e888f576682e4e4112b92b69649162f392c83b3379c91a09cf41` |
 | `transient_bongo.wav` | `Membranophones/Struck Membranophones/Bongos/BongoH_HitMuted1_v1_rr1_Mid.wav` | `64d46278b649476cbefcdf4ceec2618fcc500723348bfecb3620c8950e5d3753` |
 | `transient_darbuka.wav` | `Membranophones/Struck Membranophones/Darbuka/Darbuka_3_hit_vl1_rr1.wav` | `bf17760d121507998b70b7ad49f77740ca981faf0821d7003771224690e0efcb` |
 | `transient_guiro.wav` | `Idiophones/Struck Idiophones/Guiro/Guiro_Hit_rr1_Mid.wav` | `e7d4bf1c28521e3410d710688a576f2fe5f6c5339e754417ae3c1a46a386cf42` |

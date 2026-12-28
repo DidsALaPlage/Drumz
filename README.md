@@ -57,7 +57,7 @@ re-fires the complete envelope after your hand settles for about 115 ms.
 | **SOURCE** | Wave selector; Pitch; Pitch Env; Sweep Time; Pulse Width; Partial Ratio/Mix; FM Ratio, Amount, Feedback, Decay; Ring Amount/Ratio; Noise; Noise Tone; Fold | Five carrier waves (sine, triangle, saw, square, pulse), a second inharmonic sine partial, two-operator phase-modulation FM with operator feedback, ring modulation, tilted noise and a wavefolder. |
 | **FILTER + COMB** | Filter mode; Cutoff; Resonance; Env Amount/Decay; Comb Tune, Feedback, Mix | A two-pole state-variable filter (low-pass, band-pass, high-pass, notch) followed by a tuned feedback comb for tubes, bodies, wires and metallic reinforcement. |
 | **AMP + SHAPE** | Attack; Hold; Decay; Level; Drive; Crush; Rate Reduce | A one-shot A-H-D amplitude envelope, then tanh saturation, bit-depth reduction down to 2 bits, and sample-and-hold rate reduction up to 64x. |
-| **TRANSIENT** | Type; Level; Tune; Decay | A short CC0-sampled attack layered into the synth source. Choose clap, clave, woodblock, slapstick, anvil, brake drum, shaker, tambourine, bongo, darbuka or guiro. `OFF` leaves the voice fully procedural. |
+| **TRANSIENT** | Type; Level; Tune; Decay | A short CC0-sampled attack added after the synth's filter, amp and shape stages, so it stays audible even when the procedural voice is heavily filtered, folded or crushed. Choose clap, clave, woodblock, slapstick, anvil, brake drum, shaker, tambourine, bongo, darbuka or guiro. `OFF` leaves the voice fully procedural. |
 | **MOTION** | LFO target; LFO Rate/Depth | A sine LFO can move pitch, cutoff, fold amount, amplitude (tremolo) or pan (autopan). |
 | **SPACE** | Delay Time, Feedback, Mix, Mod; Reverb Size, Damping, Pre-Delay, Mix; Width | A stereo cross-fed modulated delay, then a pre-delayed reverb and mid/side width control. |
 
@@ -70,9 +70,10 @@ whole voice.
 The voice renders through:
 
 ```
-carrier + partial + FM + ring + noise + sampled transient
+carrier + partial + FM + ring + noise
    -> wavefolder -> state-variable filter -> feedback comb
    -> amplitude envelope -> drive -> bit crush -> rate reduce
+   + sampled transient (parallel attack layer)
    -> stereo delay -> pre-delayed reverb -> width -> level -> soft clip
 ```
 
@@ -296,6 +297,7 @@ runs the test suite and uploads `Drumz.exe` as an artifact on every push and pul
   spread reduction across the factory bank
 - the live audition trim scaling the engine output
 - embedded transient bank decoding, normalisation, OFF-bypass and all eleven transient types
+- transient audibility under extreme filter/amp/shape settings, and always-on section randomisation
 - per-section randomize and mutate isolation across all six sections
 - automatic filename incrementing for single exports and duplicate-free batch naming
 - export-list rendering for twelve sounds with the same name producing twelve separate files
@@ -307,7 +309,7 @@ runs the test suite and uploads `Drumz.exe` as an artifact on every push and pul
 - live engine transport, polyphonic trigger, preview trigger and stop fade
 - the randomizer and mutator across many seeds
 
-The current suite passes **1230 / 1230** checks. A quick DSP benchmark (not part of the normal test
+The current suite passes **1233 / 1233** checks. A quick DSP benchmark (not part of the normal test
 run) is available:
 
 ```powershell

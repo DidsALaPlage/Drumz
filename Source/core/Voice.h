@@ -99,6 +99,7 @@ private:
     void updateReverbParameters() noexcept;
 
     float renderSource (float lfo) noexcept;
+    float renderTransient() noexcept;
     float applyFilter (float input, float lfo) noexcept;
     float applyComb (float input) noexcept;
     float applyShape (float input) noexcept;
