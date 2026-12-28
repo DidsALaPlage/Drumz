@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(Drumz VERSION 1.1.1 LANGUAGES C CXX)
+project(Drumz VERSION 1.1.2 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -98,7 +98,7 @@ if (EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/Source/Main.cpp")
         PRODUCT_NAME "Drumz"
         COMPANY_NAME "Drumz"
         BUNDLE_ID "com.drumz.percussionlab"
-        VERSION "1.1.1"
+        VERSION "1.1.2"
         ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/resources/icon.png"
         ICON_SMALL "${CMAKE_CURRENT_SOURCE_DIR}/resources/icon-small.png"
     )
@@ -120,7 +120,7 @@ if (EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/Source/Main.cpp")
         JUCE_STANDALONE_APPLICATION=1
         JUCE_DISPLAY_SPLASH_SCREEN=0
         JUCE_MODAL_LOOPS_PERMITTED=0
-        DRUMZ_VERSION_STRING="1.1.1"
+        DRUMZ_VERSION_STRING="1.1.2"
     )
 
     target_link_libraries(Drumz PRIVATE
