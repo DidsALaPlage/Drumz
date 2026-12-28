@@ -1,5 +1,7 @@
 #include "Engine.h"
 
+#include "Transients.h"
+
 #include <algorithm>
 #include <cmath>
 
@@ -23,6 +25,7 @@ inline float softLimit (float x) noexcept
 
 DrumEngine::DrumEngine()
 {
+    preloadTransientBank();
     prepare (48000.0);
 }
 
@@ -315,6 +318,8 @@ void DrumEngine::renderBlock (juce::AudioBuffer<float>& buffer, int startSample,
 
 juce::AudioBuffer<float> renderOneShot (const ParamSnapshot& parameters, double sampleRate, double maxSeconds)
 {
+    preloadTransientBank();
+
     const auto sr = juce::jlimit (8000.0, 192000.0, sampleRate);
     const auto seconds = juce::jlimit (0.05, 30.0, maxSeconds);
     const auto numSamples = static_cast<int> (std::ceil (seconds * sr));

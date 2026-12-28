@@ -53,20 +53,25 @@ enum class ParamId : int
     reverbPre,
     reverbMix,
     width,
+    transientType,
+    transientLevel,
+    transientTune,
+    transientDecay,
     Count
 };
 
 constexpr int kNumParams = static_cast<int> (ParamId::Count);
 using ParamSnapshot = std::array<float, kNumParams>;
 
-/** The five sound-design sections shown in the UI. */
+/** The six sound-design sections shown in the UI. */
 enum class ParamSection
 {
     source,
     filterComb,
     ampShape,
     motion,
-    space
+    space,
+    transient
 };
 
 ParamSection sectionForParam (ParamId id) noexcept;

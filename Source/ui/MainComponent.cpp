@@ -602,10 +602,10 @@ void MainComponent::buildParamArea()
 
     auto addCard = [this, &callbacks] (const juce::String& title, juce::Colour accent, ParamSection section,
                                        std::vector<ParamId> knobs, std::vector<ParamId> sliders,
-                                       std::optional<HeaderSelectorSpec> selector)
+                                       std::optional<HeaderSelectorSpec> selector, bool wideSelector = false)
     {
         auto* card = new ParamCard (title, accent, section, store, callbacks, std::move (knobs),
-                                    std::move (sliders), std::move (selector));
+                                    std::move (sliders), std::move (selector), wideSelector);
         paramCanvas->addAndMakeVisible (card);
         cards.push_back (card);
     };
@@ -627,6 +627,13 @@ void MainComponent::buildParamArea()
     addCard ("AMP + SHAPE", theme::amp, ParamSection::ampShape,
              { ParamId::ampAttack, ParamId::ampHold, ParamId::ampDecay, ParamId::level },
              { ParamId::drive, ParamId::crush, ParamId::decimate }, std::nullopt);
+
+    addCard ("TRANSIENT", theme::pink, ParamSection::transient,
+             { ParamId::transientLevel, ParamId::transientTune, ParamId::transientDecay }, {},
+             HeaderSelectorSpec { ParamId::transientType,
+                                  { "OFF", "CLAP", "CLAVE", "WOOD", "SLAP", "ANVIL", "BRAKE", "SHAKER", "TAMB",
+                                    "BONGO", "DARBUKA", "GUIRO" } },
+             true);
 
     addCard ("MOTION", theme::motion, ParamSection::motion, { ParamId::lfoRate, ParamId::lfoDepth }, {},
              HeaderSelectorSpec { ParamId::lfoTarget, { "OFF", "PITCH", "CUTOFF", "FOLD", "AMP", "PAN" } });
@@ -787,7 +794,7 @@ void MainComponent::paint (juce::Graphics& g)
 
         g.setColour (theme::dim);
         g.setFont (theme::uiFont (8.2f, true));
-        g.drawText ("43 PARAMETERS   /   PROCEDURAL SYNTHESIS   /   V1.0", footerBounds.withTrimmedLeft (0),
+        g.drawText ("47 PARAMETERS   /   PROCEDURAL + SAMPLED TRANSIENTS   /   V1.0", footerBounds.withTrimmedLeft (0),
                     juce::Justification::centredRight, false);
     }
 }
@@ -877,11 +884,11 @@ void MainComponent::resized()
     paramsViewport.setBounds (centreX, bodyY, centreWidth, bodyHeight);
     rightViewport.setBounds (rightX, bodyY, rightWidth, bodyHeight);
 
-    if (cards.size() >= 5 && paramCanvas != nullptr)
+    if (cards.size() >= 6 && paramCanvas != nullptr)
     {
         int leftHeight = cards[0]->getPreferredHeight() + 10 + cards[1]->getPreferredHeight();
         int rightHeight = cards[2]->getPreferredHeight() + 10 + cards[3]->getPreferredHeight() + 10
-                          + cards[4]->getPreferredHeight();
+                          + cards[4]->getPreferredHeight() + 10 + cards[5]->getPreferredHeight();
         auto contentHeight = juce::jmax (leftHeight, rightHeight) + 2;
         const auto needsScroll = contentHeight > paramsViewport.getHeight();
         const auto contentWidth = juce::jmax (240, paramsViewport.getWidth()
@@ -902,6 +909,8 @@ void MainComponent::resized()
         cards[3]->setBounds (rightColumnX, y, columnWidth, cards[3]->getPreferredHeight());
         y += cards[3]->getPreferredHeight() + 10;
         cards[4]->setBounds (rightColumnX, y, columnWidth, cards[4]->getPreferredHeight());
+        y += cards[4]->getPreferredHeight() + 10;
+        cards[5]->setBounds (rightColumnX, y, columnWidth, cards[5]->getPreferredHeight());
     }
 
     if (rightCanvas != nullptr && scopePanel != nullptr && exportPanel != nullptr)

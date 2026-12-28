@@ -2,7 +2,7 @@
 
 **A native desktop percussion synthesizer for strange one-shot sounds.**  
 Built for making kits for the Roland TR-8S, SP-404 and other hardware samplers.  
-Deep synthesis, live auditioning, no samples, no browser.
+Deep synthesis, a small CC0 sampled transient layer, live auditioning, no browser.
 
 ![Drumz screenshot](docs/screenshot.png)
 
@@ -48,7 +48,7 @@ The audition sequencer is only for listening and tweaking. A single hit is what 
 
 ### A deliberately wide voice
 
-There are **43 voice parameters**: 37 knobs, 3 full-width sliders and 3 selectors. Every one of them
+There are **47 voice parameters**: 40 knobs, 3 full-width sliders and 4 selectors. Every one of them
 is live: if a hit is still ringing, moving a control reshapes it in real time. Auto Audition then
 re-fires the complete envelope after your hand settles for about 115 ms.
 
@@ -57,6 +57,7 @@ re-fires the complete envelope after your hand settles for about 115 ms.
 | **SOURCE** | Wave selector; Pitch; Pitch Env; Sweep Time; Pulse Width; Partial Ratio/Mix; FM Ratio, Amount, Feedback, Decay; Ring Amount/Ratio; Noise; Noise Tone; Fold | Five carrier waves (sine, triangle, saw, square, pulse), a second inharmonic sine partial, two-operator phase-modulation FM with operator feedback, ring modulation, tilted noise and a wavefolder. |
 | **FILTER + COMB** | Filter mode; Cutoff; Resonance; Env Amount/Decay; Comb Tune, Feedback, Mix | A two-pole state-variable filter (low-pass, band-pass, high-pass, notch) followed by a tuned feedback comb for tubes, bodies, wires and metallic reinforcement. |
 | **AMP + SHAPE** | Attack; Hold; Decay; Level; Drive; Crush; Rate Reduce | A one-shot A-H-D amplitude envelope, then tanh saturation, bit-depth reduction down to 2 bits, and sample-and-hold rate reduction up to 64x. |
+| **TRANSIENT** | Type; Level; Tune; Decay | A short CC0-sampled attack layered into the synth source. Choose clap, clave, woodblock, slapstick, anvil, brake drum, shaker, tambourine, bongo, darbuka or guiro. `OFF` leaves the voice fully procedural. |
 | **MOTION** | LFO target; LFO Rate/Depth | A sine LFO can move pitch, cutoff, fold amount, amplitude (tremolo) or pan (autopan). |
 | **SPACE** | Delay Time, Feedback, Mix, Mod; Reverb Size, Damping, Pre-Delay, Mix; Width | A stereo cross-fed modulated delay, then a pre-delayed reverb and mid/side width control. |
 
@@ -69,7 +70,7 @@ whole voice.
 The voice renders through:
 
 ```
-carrier + partial + FM + ring + noise
+carrier + partial + FM + ring + noise + sampled transient
    -> wavefolder -> state-variable filter -> feedback comb
    -> amplitude envelope -> drive -> bit crush -> rate reduce
    -> stereo delay -> pre-delayed reverb -> width -> level -> soft clip
@@ -107,14 +108,15 @@ Loudness matching cannot raise a high-crest patch past its peak ceiling without 
 transients, and Drumz deliberately does not add a limiter during export. Those few patches simply
 stay at their peak-normalised loudness. Measured across the factory bank, peak-only normalisation
 spreads the perceived level over about **13.8 LU**; LOUD mode brings that to about **4.7 LU**, with
-27 of 28 factory sounds landing within 0.5 LU of the −18 LUFS target. The peak-limited factory
+31 of 32 factory sounds landing within 0.5 LU of the −18 LUFS target. The peak-limited factory
 sound is *Mercury Drip*. The normalized level mode is printed under the format
 summary in the EXPORT card (for example `LEVEL LOUDNESS -18 LUFS`).
 
 ### Presets
 
-- **28 factory patches** in seven families: **Creature, Machine, Liquid, Mineral, Signal, Phantom,
-  Percussive**.
+- **32 factory patches** in eight families: **Creature, Machine, Liquid, Mineral, Signal, Phantom,
+  Percussive, Hybrid**. The Hybrid patches combine the synth voice with the sampled transient
+  layer.
 - **MUTATE** nudges a handful of parameters for a nearby variation.
 - **RANDOM** builds a complete playable patch, biased towards unusual timbres.
 - **INIT** returns to a neutral starting patch.
@@ -229,6 +231,9 @@ parameter to its neutral default. Every control has a tooltip.
   *Hollow Choir* and *Breath Room* are long and quiet by design; normalize brings them up.
 - **Squelch:** band-pass + high resonance + comb feedback with the filter envelope sweeping down or
   up. Negative Env Amount and negative Pitch Env are both allowed.
+- **Hybrid attacks:** load a **TRANSIENT** and keep **DECAY** short for a dry click, tune it up for
+  glassy snaps or down for wooden thuds, then bury it in the filter and comb. The four Hybrid factory
+  patches — *Clap Golem, Clave Bell, Shaker Pidgin, Anvil Choir* — are a starting point.
 
 Every control tooltip explains the parameters in context.
 
@@ -284,13 +289,14 @@ runs the test suite and uploads `Drumz.exe` as an artifact on every push and pul
 `DrumzTests.exe` is a console test harness using the same DSP/export code as the app. It covers:
 
 - parameter-table integrity, ranges, normalization and formatting
-- loading and validating all 28 factory presets
+- loading and validating all 32 factory presets
 - rendering every factory preset to 24-bit WAV and checking its duration, peak, RMS and finiteness
 - 16/24/32-bit, float, mono/stereo, 44.1/48/96 kHz export paths
 - the K-weighted loudness meter, loudness-normalised exports, the −1 dBFS ceiling and the measured
   spread reduction across the factory bank
 - the live audition trim scaling the engine output
-- per-section randomize and mutate isolation across all five sections
+- embedded transient bank decoding, normalisation, OFF-bypass and all eleven transient types
+- per-section randomize and mutate isolation across all six sections
 - automatic filename incrementing for single exports and duplicate-free batch naming
 - export-list rendering for twelve sounds with the same name producing twelve separate files
 - readable random base-name generation and base-name-driven list filenames
@@ -301,7 +307,7 @@ runs the test suite and uploads `Drumz.exe` as an artifact on every push and pul
 - live engine transport, polyphonic trigger, preview trigger and stop fade
 - the randomizer and mutator across many seeds
 
-The current suite passes **1097 / 1097** checks. A quick DSP benchmark (not part of the normal test
+The current suite passes **1230 / 1230** checks. A quick DSP benchmark (not part of the normal test
 run) is available:
 
 ```powershell
@@ -334,6 +340,7 @@ Source/core/
   WavWriter.*    16/24/32-bit PCM and 32-bit float RIFF/WAVE writer with atomic replace
   Presets.*      embedded factory bank, user JSON library, path and filename handling
   Randomizer.*   full-patch and per-section random / mutate generators
+  Transients.*   embedded CC0 transient bank and WAV decoding
 
 Source/ui/
   App.*          JUCEApplication, main window and screenshot utility
@@ -347,6 +354,7 @@ Source/ui/
 
 resources/
   factory_presets.json, icon.png, icon-small.png
+  transients/    CC0 transient WAVs, LICENSE-CC0.txt and PROVENANCE.md
 
 Tests/TestMain.cpp
 docs/screenshot.png
@@ -375,6 +383,12 @@ separately by Raw Material Software. JUCE 7 offers its own tiered licenses and a
 you build or redistribute Drumz binaries, make sure you comply with JUCE's license terms as well.
 The CMake build sets `JUCE_DISPLAY_SPLASH_SCREEN=0`; change it to `1` if your JUCE licence requires
 the splash screen.
+
+The embedded transient samples in `resources/transients/` come from the **Versilian Community
+Sample Library (VCSL)** and are released under **CC0 1.0**. Source paths, upstream commit and
+modifications are recorded in [PROVENANCE.md](resources/transients/PROVENANCE.md), with the CC0
+text in [LICENSE-CC0.txt](resources/transients/LICENSE-CC0.txt). CC0 is GPLv3-compatible and does
+not add restrictions to the rest of the project.
 
 ---
 

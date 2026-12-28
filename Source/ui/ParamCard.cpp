@@ -7,9 +7,10 @@ namespace drumz
 {
 ParamCard::ParamCard (juce::String cardTitle, juce::Colour accentColour, ParamSection sectionToUse,
                       ParameterStore& storeToUse, ParamEditCallbacks callbacks, std::vector<ParamId> knobIds,
-                      std::vector<ParamId> sliderIds, std::optional<HeaderSelectorSpec> headerSelector)
+                      std::vector<ParamId> sliderIds, std::optional<HeaderSelectorSpec> headerSelector,
+                      bool placeSelectorBelowHeader)
     : title (std::move (cardTitle)), accent (accentColour), section (sectionToUse), store (storeToUse),
-      editCallbacks (std::move (callbacks))
+      editCallbacks (std::move (callbacks)), wideSelector (placeSelectorBelowHeader)
 {
     for (auto id : knobIds)
     {
@@ -78,7 +79,8 @@ ParamCard::ParamCard (juce::String cardTitle, juce::Colour accentColour, ParamSe
 int ParamCard::getPreferredHeight() const noexcept
 {
     const auto rows = static_cast<int> ((knobs.size() + static_cast<size_t> (kColumns) - 1) / kColumns);
-    return kContentTop + rows * kKnobHeight + static_cast<int> (sliders.size()) * kSliderHeight + kBottomPadding;
+    return kContentTop + (wideSelector ? kSelectorRowExtra : 0) + rows * kKnobHeight
+           + static_cast<int> (sliders.size()) * kSliderHeight + kBottomPadding;
 }
 
 void ParamCard::refreshFromStore()
@@ -96,7 +98,7 @@ void ParamCard::paint (juce::Graphics& g)
 {
     theme::drawPanel (g, getLocalBounds());
 
-    const auto selectorWidth = headerControl != nullptr ? headerControl->getWidth() + 8 : 0;
+    const auto selectorWidth = (headerControl != nullptr && ! wideSelector) ? headerControl->getWidth() + 8 : 0;
     const auto actionWidth = kActionAreaWidth + 6;
     const auto titleWidth = juce::jmax (40, getWidth() - kPadding * 2 - selectorWidth - actionWidth);
 
@@ -121,15 +123,24 @@ void ParamCard::resized()
     mutateButton.setBounds (actionsX + kActionButtonWidth + kActionGap, actionY, kActionButtonWidth,
                             kActionButtonHeight);
 
+    const auto contentTop = kContentTop + (wideSelector ? kSelectorRowExtra : 0);
+
     if (headerControl != nullptr)
     {
-        const auto preferred = headerControl->getPreferredWidth();
-        const auto titleWidth = static_cast<int> (std::ceil (theme::uiFont (10.8f, true).getStringWidthFloat (title)))
-                                + 28;
-        const auto available = juce::jmax (40, innerWidth - titleWidth - kActionAreaWidth - 14);
-        const auto selectorWidth = juce::jmin (preferred, available);
-        const auto selectorX = actionsX - 6 - selectorWidth;
-        headerControl->setBounds (selectorX, kHeaderTop + (kHeaderHeight - 26) / 2, selectorWidth, 26);
+        if (wideSelector)
+        {
+            headerControl->setBounds (kPadding, kContentTop, innerWidth, 26);
+        }
+        else
+        {
+            const auto preferred = headerControl->getPreferredWidth();
+            const auto titleWidth = static_cast<int> (std::ceil (theme::uiFont (10.8f, true).getStringWidthFloat (title)))
+                                    + 28;
+            const auto available = juce::jmax (40, innerWidth - titleWidth - kActionAreaWidth - 14);
+            const auto selectorWidth = juce::jmin (preferred, available);
+            const auto selectorX = actionsX - 6 - selectorWidth;
+            headerControl->setBounds (selectorX, kHeaderTop + (kHeaderHeight - 26) / 2, selectorWidth, 26);
+        }
     }
 
     const auto columnWidth = static_cast<float> (innerWidth) / static_cast<float> (kColumns);
@@ -139,12 +150,12 @@ void ParamCard::resized()
         const auto column = index % kColumns;
         const auto row = index / kColumns;
         knob->setBounds (kPadding + static_cast<int> (std::round (columnWidth * static_cast<float> (column))),
-                         kContentTop + row * kKnobHeight, static_cast<int> (std::round (columnWidth)), kKnobHeight);
+                         contentTop + row * kKnobHeight, static_cast<int> (std::round (columnWidth)), kKnobHeight);
         ++index;
     }
 
     const auto rows = static_cast<int> ((knobs.size() + static_cast<size_t> (kColumns) - 1) / kColumns);
-    int y = kContentTop + rows * kKnobHeight;
+    int y = contentTop + rows * kKnobHeight;
     for (auto& slider : sliders)
     {
         slider->setBounds (kPadding, y, innerWidth, kSliderHeight);

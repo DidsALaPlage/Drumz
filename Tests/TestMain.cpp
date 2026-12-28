@@ -3,6 +3,7 @@
 #include "Params.h"
 #include "Presets.h"
 #include "Randomizer.h"
+#include "Transients.h"
 #include "Voice.h"
 #include "WavWriter.h"
 
@@ -102,6 +103,10 @@ void testParameterTable()
            "delayTime is a space parameter");
     check (drumz::sectionForParam (drumz::ParamId::width) == drumz::ParamSection::space,
            "width is a space parameter");
+    check (drumz::sectionForParam (drumz::ParamId::transientType) == drumz::ParamSection::transient,
+           "transientType is a transient parameter");
+    check (drumz::sectionForParam (drumz::ParamId::transientDecay) == drumz::ParamSection::transient,
+           "transientDecay is a transient parameter");
 
     for (const auto& spec : specs)
     {
@@ -137,7 +142,7 @@ void testFactoryAndExports (const juce::File& scratch)
         std::cout << "  loader error: " << library.getLastError() << "\n";
     check (loaded, "factory library loads");
     const auto& presets = library.presets();
-    check (presets.size() == 28, "factory library contains 28 presets");
+    check (presets.size() == 32, "factory library contains 32 presets");
 
     std::map<juce::String, int> categoryCounts;
     std::set<juce::String> names;
@@ -148,7 +153,7 @@ void testFactoryAndExports (const juce::File& scratch)
         check (preset.description.isNotEmpty(), "preset has a description: " + preset.name);
     }
 
-    check (categoryCounts.size() == 7, "seven preset families");
+    check (categoryCounts.size() == 8, "eight preset families");
     for (const auto& [category, count] : categoryCounts)
         check (count == 4, "four presets in " + category);
 
@@ -757,10 +762,10 @@ void testSectionRandomizer()
     juce::Random rng (0x5ec710a1);
     const auto base = drumz::randomiseAll (rng);
 
-    const std::array<int, 5> expectedCounts { 16, 8, 7, 3, 9 };
-    const std::array<drumz::ParamSection, 5> sections {
+    const std::array<int, 6> expectedCounts { 16, 8, 7, 3, 9, 4 };
+    const std::array<drumz::ParamSection, 6> sections {
         drumz::ParamSection::source, drumz::ParamSection::filterComb, drumz::ParamSection::ampShape,
-        drumz::ParamSection::motion, drumz::ParamSection::space
+        drumz::ParamSection::motion, drumz::ParamSection::space, drumz::ParamSection::transient
     };
 
     for (size_t sectionIndex = 0; sectionIndex < sections.size(); ++sectionIndex)
@@ -843,8 +848,90 @@ void testSectionRandomizer()
     for (const auto& spec : drumz::paramSpecs())
     {
         const auto section = drumz::sectionForParam (spec.id);
-        check (static_cast<int> (section) >= 0 && static_cast<int> (section) < 5,
+        check (static_cast<int> (section) >= 0 && static_cast<int> (section) < 6,
                "every parameter maps to a section");
+    }
+}
+
+void testTransients()
+{
+    std::cout << "Transients\n";
+    drumz::preloadTransientBank();
+    const auto& bank = drumz::transientBank();
+    check (bank.size() == 11, "embedded transient bank contains eleven sounds");
+    check (drumz::transientBankSize() == static_cast<int> (bank.size()), "transient bank size accessor matches");
+
+    int loaded = 0;
+    bool finite = true;
+    bool normalised = true;
+    bool lengthsOk = true;
+
+    for (const auto& sample : bank)
+    {
+        if (! sample.samples.empty())
+            ++loaded;
+
+        const auto duration = sample.samples.empty()
+                                  ? 0.0
+                                  : static_cast<double> (sample.samples.size()) / sample.sampleRate;
+        if (sample.sampleRate != 44100.0 || duration < 0.15 || duration > 0.5)
+            lengthsOk = false;
+
+        float peak = 0.0f;
+        for (const auto value : sample.samples)
+        {
+            if (! std::isfinite (value))
+                finite = false;
+            peak = juce::jmax (peak, std::abs (value));
+        }
+
+        if (peak < 0.85f || peak > 0.95f)
+            normalised = false;
+    }
+
+    check (loaded == 11, "every embedded transient decodes");
+    check (finite, "transient samples are finite");
+    check (normalised, "transient samples are peak-normalised");
+    check (lengthsOk, "transient samples are short and at 44.1 kHz");
+
+    auto off = drumz::makeDefaultSnapshot();
+    off[static_cast<size_t> (drumz::ParamId::transientType)] = 0.0f;
+    off[static_cast<size_t> (drumz::ParamId::transientLevel)] = 100.0f;
+    auto levelZero = off;
+    levelZero[static_cast<size_t> (drumz::ParamId::transientLevel)] = 0.0f;
+
+    const auto offAudio = drumz::renderOneShot (off, 48000.0, 0.4);
+    const auto levelZeroAudio = drumz::renderOneShot (levelZero, 48000.0, 0.4);
+    bool bypassed = offAudio.getNumSamples() == levelZeroAudio.getNumSamples();
+    for (int i = 0; i < offAudio.getNumSamples() && bypassed; ++i)
+        bypassed = offAudio.getSample (0, i) == levelZeroAudio.getSample (0, i);
+
+    check (bypassed, "transient layer is bypassed when TYPE is OFF");
+
+    const auto reference = drumz::makeDefaultSnapshot();
+    const auto referenceAudio = drumz::renderOneShot (reference, 48000.0, 0.5);
+
+    for (int type = 1; type <= 11; ++type)
+    {
+        auto params = drumz::makeDefaultSnapshot();
+        params[static_cast<size_t> (drumz::ParamId::transientType)] = static_cast<float> (type);
+        params[static_cast<size_t> (drumz::ParamId::transientLevel)] = 80.0f;
+
+        const auto audio = drumz::renderOneShot (params, 48000.0, 0.5);
+        bool differs = false;
+
+        if (audio.getNumSamples() == referenceAudio.getNumSamples())
+        {
+            for (int i = 0; i < audio.getNumSamples() && ! differs; ++i)
+            {
+                const auto delta = std::abs (audio.getSample (0, i) - referenceAudio.getSample (0, i))
+                                   + std::abs (audio.getSample (1, i) - referenceAudio.getSample (1, i));
+                if (delta > 0.02f)
+                    differs = true;
+            }
+        }
+
+        check (differs, "transient type changes the voice: " + juce::String (type));
     }
 }
 
@@ -946,6 +1033,7 @@ int run()
     testLoudnessMeter();
     testFactoryAndExports (scratch);
     testLoudnessMatching (scratch);
+    testTransients();
     testRandomizer();
     testSectionRandomizer();
 

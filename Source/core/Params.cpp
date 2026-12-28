@@ -213,6 +213,24 @@ const std::vector<ParamSpec>& paramSpecs()
         p.push_back (makeKnob (ParamId::width, "width", "WIDTH", 0.0f, 200.0f, 100.0f, false, ParamUnit::Percent, 0,
                                "Stereo width of the delay/reverb image. 0 is mono, 200 is over-wide."));
 
+        // TRANSIENT
+        p.push_back (makeChoice (ParamId::transientType, "transientType", "TYPE",
+                                 { "OFF", "CLAP", "CLAVE", "WOOD", "SLAP", "ANVIL", "BRAKE", "SHAKER", "TAMB", "BONGO",
+                                   "DARBUKA", "GUIRO" },
+                                 0,
+                                 "Short CC0 sampled attack layered into the synth source. OFF keeps the voice fully "
+                                 "procedural."));
+        p.push_back (makeKnob (ParamId::transientLevel, "transientLevel", "LEVEL", 0.0f, 100.0f, 50.0f, false,
+                               ParamUnit::Percent, 0,
+                               "Level of the sampled transient layer. The layer is bypassed when TYPE is OFF."));
+        p.push_back (makeKnob (ParamId::transientTune, "transientTune", "TUNE", -24.0f, 24.0f, 0.0f, false,
+                               ParamUnit::Semitones, 0,
+                               "Pitch of the sampled transient in semitones, relative to its recorded pitch."));
+        p.push_back (makeKnob (ParamId::transientDecay, "transientDecay", "DECAY", 0.005f, 0.5f, 0.08f, true,
+                               ParamUnit::Seconds, 2,
+                               "Exponential decay applied to the sampled transient. Short values make a click; "
+                               "long values let the attack ring."));
+
         return p;
     }();
 
@@ -230,7 +248,9 @@ ParamSection sectionForParam (ParamId id) noexcept
         return ParamSection::ampShape;
     if (index <= static_cast<int> (ParamId::lfoDepth))
         return ParamSection::motion;
-    return ParamSection::space;
+    if (index <= static_cast<int> (ParamId::width))
+        return ParamSection::space;
+    return ParamSection::transient;
 }
 
 const ParamSpec& specFor (ParamId id)

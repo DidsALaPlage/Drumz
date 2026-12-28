@@ -40,11 +40,23 @@ set(DRUMZ_CORE_SOURCES
     Source/core/Presets.cpp
     Source/core/Export.cpp
     Source/core/Randomizer.cpp
+    Source/core/Transients.cpp
 )
 
 juce_add_binary_data(DrumzData
     SOURCES
         resources/factory_presets.json
+        resources/transients/transient_clap.wav
+        resources/transients/transient_clave.wav
+        resources/transients/transient_wood.wav
+        resources/transients/transient_slap.wav
+        resources/transients/transient_anvil.wav
+        resources/transients/transient_brake.wav
+        resources/transients/transient_shaker.wav
+        resources/transients/transient_tamb.wav
+        resources/transients/transient_bongo.wav
+        resources/transients/transient_darbuka.wav
+        resources/transients/transient_guiro.wav
 )
 
 # -----------------------------------------------------------------------------

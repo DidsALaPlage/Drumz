@@ -1,5 +1,7 @@
 #include "Voice.h"
 
+#include "Transients.h"
+
 #include <algorithm>
 #include <cmath>
 
@@ -130,6 +132,11 @@ VoiceParams makeVoiceParams (const ParamSnapshot& s) noexcept
     p.reverbMix = s[idx (ParamId::reverbMix)];
     p.width = s[idx (ParamId::width)];
 
+    p.transientType = static_cast<int> (s[idx (ParamId::transientType)]);
+    p.transientLevel = s[idx (ParamId::transientLevel)];
+    p.transientTune = s[idx (ParamId::transientTune)];
+    p.transientDecay = s[idx (ParamId::transientDecay)];
+
     return p;
 }
 
@@ -175,6 +182,7 @@ void DrumVoice::clearDspState() noexcept
     ringPhase = 0.0;
     fmFeedbackState = 0.0f;
     noiseLow = 0.0f;
+    transientPosition = 0.0;
 
     ic1eq = 0.0f;
     ic2eq = 0.0f;
@@ -221,7 +229,10 @@ void DrumVoice::start (const VoiceParams& newParams, uint64_t newSerial) noexcep
 
 void DrumVoice::setParams (const VoiceParams& newParams) noexcept
 {
+    const auto transientChanged = newParams.transientType != params.transientType;
     params = newParams;
+    if (transientChanged)
+        transientPosition = 0.0;
     updateReverbParameters();
 }
 
@@ -350,6 +361,35 @@ float DrumVoice::renderSource (float lfo) noexcept
     }
 
     auto source = carrier * (1.0f - noiseAmount) + noise * noiseAmount;
+
+    // Sampled transient layer. The bank is preloaded before the audio device starts;
+    // this path only reads immutable vectors and advances a read position.
+    if (params.transientType > 0)
+    {
+        const auto& bank = transientBank();
+        const auto bankIndex = params.transientType - 1;
+        if (bankIndex >= 0 && bankIndex < static_cast<int> (bank.size()))
+        {
+            const auto& sample = bank[static_cast<size_t> (bankIndex)];
+            if (! sample.samples.empty() && sample.sampleRate > 0.0)
+            {
+                const auto step = (sample.sampleRate / sampleRate)
+                                  * std::pow (2.0, static_cast<double> (params.transientTune) / 12.0);
+                if (transientPosition >= 0.0 && transientPosition < static_cast<double> (sample.samples.size()))
+                {
+                    const auto i0 = static_cast<size_t> (transientPosition);
+                    const auto i1 = juce::jmin (i0 + 1, sample.samples.size() - 1);
+                    const auto frac = static_cast<float> (transientPosition - static_cast<double> (i0));
+                    const auto sampleValue = sample.samples[i0] * (1.0f - frac) + sample.samples[i1] * frac;
+                    const auto level = juce::jlimit (0.0f, 1.0f, params.transientLevel * 0.01f);
+                    const auto decay = juce::jmax (0.003f, params.transientDecay);
+                    const auto envelope = std::exp (-static_cast<float> (t) / decay);
+                    source += sampleValue * level * envelope;
+                }
+                transientPosition += step;
+            }
+        }
+    }
 
     // Wavefold. A tiny amount is bypassed so FOLD at 0 is completely clean.
     auto foldAmount = params.fold * 0.01f;

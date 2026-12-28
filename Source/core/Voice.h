@@ -63,6 +63,11 @@ struct VoiceParams
     float reverbPre = 0.0f;
     float reverbMix = 0.0f;
     float width = 100.0f;
+
+    int transientType = 0;
+    float transientLevel = 50.0f;
+    float transientTune = 0.0f;
+    float transientDecay = 0.08f;
 };
 
 VoiceParams makeVoiceParams (const ParamSnapshot& snapshot) noexcept;
@@ -121,6 +126,7 @@ private:
     float noiseLow = 0.0f;
     float noiseLowCoeff = 0.04f;
     uint32_t rngState = 0x9e3779b9u;
+    double transientPosition = 0.0;
 
     // Filter state
     float ic1eq = 0.0f;

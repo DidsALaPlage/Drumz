@@ -27,7 +27,8 @@ class ParamCard : public juce::Component
 public:
     ParamCard (juce::String cardTitle, juce::Colour accentColour, ParamSection sectionToUse,
                ParameterStore& storeToUse, ParamEditCallbacks callbacks, std::vector<ParamId> knobIds,
-               std::vector<ParamId> sliderIds, std::optional<HeaderSelectorSpec> headerSelector = std::nullopt);
+               std::vector<ParamId> sliderIds, std::optional<HeaderSelectorSpec> headerSelector = std::nullopt,
+               bool placeSelectorBelowHeader = false);
 
     void refreshFromStore();
     int getPreferredHeight() const noexcept;
@@ -40,6 +41,7 @@ private:
     static constexpr int kHeaderHeight = 34;
     static constexpr int kHeaderTop = 6;
     static constexpr int kContentTop = 46;
+    static constexpr int kSelectorRowExtra = 32;
     static constexpr int kColumns = 4;
     static constexpr int kKnobHeight = KnobComponent::preferredHeight;
     static constexpr int kSliderHeight = LinearParamComponent::preferredHeight;
@@ -58,6 +60,7 @@ private:
     std::vector<std::unique_ptr<LinearParamComponent>> sliders;
     std::unique_ptr<SegmentedControl> headerControl;
     ParamId headerParam = ParamId::Count;
+    bool wideSelector = false;
     juce::TextButton randomButton;
     juce::TextButton mutateButton;
 
