@@ -794,7 +794,7 @@ void MainComponent::paint (juce::Graphics& g)
 
         g.setColour (theme::dim);
         g.setFont (theme::uiFont (8.2f, true));
-        g.drawText ("47 PARAMETERS   /   PROCEDURAL + SAMPLED TRANSIENTS   /   V1.1.2", footerBounds.withTrimmedLeft (0),
+        g.drawText ("47 PARAMETERS   /   PROCEDURAL + SAMPLED TRANSIENTS   /   V1.1.3", footerBounds.withTrimmedLeft (0),
                     juce::Justification::centredRight, false);
     }
 }

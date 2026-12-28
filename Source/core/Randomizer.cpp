@@ -151,16 +151,32 @@ void randomiseSpaceInPlace (ParamSnapshot& s, juce::Random& rng)
     setActual (s, ParamId::width, chance (rng, 0.70f) ? 100.0f : between (rng, 20.0f, 190.0f));
 }
 
+int randomEnabledTransientType (juce::Random& rng, int typeCount, int avoid)
+{
+    const auto enabledCount = juce::jmax (1, typeCount - 1);
+    auto chosen = 1 + rng.nextInt (enabledCount);
+
+    for (int attempt = 0; attempt < 8 && avoid > 0 && chosen == avoid; ++attempt)
+        chosen = 1 + rng.nextInt (enabledCount);
+
+    return chosen;
+}
+
 void randomiseTransientInPlace (ParamSnapshot& s, juce::Random& rng, bool allowOff)
 {
     const auto typeCount = static_cast<int> (specFor (ParamId::transientType).choices.size());
 
     if (allowOff && chance (rng, 0.45f))
+    {
         setChoice (s, ParamId::transientType, 0);
+    }
     else
-        setChoice (s, ParamId::transientType, 1 + rng.nextInt (juce::jmax (1, typeCount - 1)));
+    {
+        const auto current = static_cast<int> (std::round (s[idx (ParamId::transientType)]));
+        setChoice (s, ParamId::transientType, randomEnabledTransientType (rng, typeCount, current));
+    }
 
-    setActual (s, ParamId::transientLevel, between (rng, 45.0f, 85.0f));
+    setActual (s, ParamId::transientLevel, between (rng, 50.0f, 85.0f));
     setActual (s, ParamId::transientTune, between (rng, -12.0f, 12.0f));
     setActual (s, ParamId::transientDecay, logBetween (rng, 0.02f, 0.22f));
 }
@@ -364,9 +380,9 @@ ParamSnapshot mutateSection (const ParamSnapshot& current, ParamSection section,
             const auto current = static_cast<int> (std::round (s[idx (ParamId::transientType)]));
             if (current == 0 || chance (rng, 0.35f))
             {
-                const auto replacement = current == 0
-                                             ? 1 + rng.nextInt (juce::jmax (1, typeCount - 1))
-                                             : differentChoice (rng, current, typeCount);
+                // Section-mutate keeps the transient active: it either switches on a
+                // transient or moves to a different one, never back to OFF.
+                const auto replacement = randomEnabledTransientType (rng, typeCount, current);
                 setChoice (s, ParamId::transientType, replacement);
             }
 

@@ -398,7 +398,10 @@ float DrumVoice::renderTransient() noexcept
         const auto i1 = juce::jmin (i0 + 1, sample.samples.size() - 1);
         const auto frac = static_cast<float> (transientPosition - static_cast<double> (i0));
         const auto sampleValue = sample.samples[i0] * (1.0f - frac) + sample.samples[i1] * frac;
-        const auto level = juce::jlimit (0.0f, 1.0f, params.transientLevel * 0.01f);
+        // The transient is a parallel layer over an already-normalised synth body, so
+        // give it extra gain to stay present against bright/high-pitched patches.
+        // At the default 50% level this is roughly a full-scale sample peak.
+        const auto level = juce::jlimit (0.0f, 1.0f, params.transientLevel * 0.01f) * 2.0f;
         const auto decay = juce::jmax (0.003f, params.transientDecay);
         // Preserve the initial attack before the Decay control starts to fade the layer.
         // Most of the samples peak in the first 10-22 ms, so decaying from t=0 would make

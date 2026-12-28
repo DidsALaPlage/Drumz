@@ -10,7 +10,7 @@ public:
     DrumzApplication();
 
     const juce::String getApplicationName() override { return "Drumz"; }
-    const juce::String getApplicationVersion() override { return "1.1.2"; }
+    const juce::String getApplicationVersion() override { return "1.1.3"; }
     bool moreThanOneInstanceAllowed() override { return true; }
 
     void initialise (const juce::String& commandLine) override;

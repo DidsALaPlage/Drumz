@@ -177,7 +177,7 @@ void DrumEngine::startVoice (const VoiceParams& p, bool exclusive)
     voice.setParams (p);
 }
 
-void DrumEngine::handleCommands (const VoiceParams& p)
+void DrumEngine::handleCommands (const VoiceParams& triggerParams)
 {
     const auto polyNow = polyTriggerRequests.load (std::memory_order_acquire);
     auto pendingPoly = static_cast<uint32_t> (polyNow - seenPolyRequests);
@@ -186,8 +186,11 @@ void DrumEngine::handleCommands (const VoiceParams& p)
     if (pendingPoly > 0)
         auditionGainCurrent = auditionGainTarget.load (std::memory_order_acquire);
 
+    // New one-shots start with the exact target values. Smoothing remains for voices
+    // that are already ringing, so a freshly randomized transient level/decay is not
+    // missed while the smoothed control snapshot catches up.
     for (uint32_t i = 0; i < juce::jmin (pendingPoly, 8u); ++i)
-        startVoice (p, false);
+        startVoice (triggerParams, false);
 
     const auto allOffNow = allNotesOffRequests.load (std::memory_order_acquire);
     if (allOffNow != seenAllNotesOffRequests)
@@ -202,7 +205,7 @@ void DrumEngine::handleCommands (const VoiceParams& p)
     {
         seenPreviewRequests = previewNow;
         auditionGainCurrent = auditionGainTarget.load (std::memory_order_acquire);
-        startVoice (p, true);
+        startVoice (triggerParams, true);
     }
 }
 
@@ -220,6 +223,7 @@ void DrumEngine::renderBlock (juce::AudioBuffer<float>& buffer, int startSample,
     // Block-rate smoothing keeps knob moves musical without per-sample coefficient updates.
     smoothControls (target, numSamples);
     const auto voiceParams = makeVoiceParams (controlSnapshot);
+    const auto triggerParams = makeVoiceParams (target);
 
     for (auto& voice : voices)
         voice.setParams (voiceParams);
@@ -248,7 +252,7 @@ void DrumEngine::renderBlock (juce::AudioBuffer<float>& buffer, int startSample,
         }
     }
 
-    handleCommands (voiceParams);
+    handleCommands (triggerParams);
 
     const auto mask = patternMask.load (std::memory_order_acquire);
     int pos = 0;

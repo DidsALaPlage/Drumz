@@ -51,7 +51,7 @@ public:
     double getSampleRate() const noexcept { return sampleRate; }
 
 private:
-    void handleCommands (const VoiceParams& p);
+    void handleCommands (const VoiceParams& triggerParams);
     void startVoice (const VoiceParams& p, bool exclusive);
     int pickVoiceToSteal() noexcept;
     void smoothControls (const ParamSnapshot& target, int numSamples);

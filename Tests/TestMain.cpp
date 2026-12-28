@@ -964,6 +964,22 @@ void testTransients()
         quietDiffers = std::abs (maskedDryAudio.getSample (0, i) - quietAudio.getSample (0, i)) > 0.03f;
     check (quietDiffers, "transient survives low level and short decay without losing its attack");
 
+    auto highDry = drumz::makeDefaultSnapshot();
+    highDry[static_cast<size_t> (drumz::ParamId::wave)] = 2.0f;
+    highDry[static_cast<size_t> (drumz::ParamId::pitch)] = 2200.0f;
+    highDry[static_cast<size_t> (drumz::ParamId::ampDecay)] = 0.08f;
+    highDry[static_cast<size_t> (drumz::ParamId::transientType)] = 0.0f;
+    auto highWet = highDry;
+    highWet[static_cast<size_t> (drumz::ParamId::transientType)] = 1.0f;
+    highWet[static_cast<size_t> (drumz::ParamId::transientLevel)] = 50.0f;
+
+    const auto highDryAudio = drumz::renderOneShot (highDry, 48000.0, 0.5);
+    const auto highWetAudio = drumz::renderOneShot (highWet, 48000.0, 0.5);
+    bool highDiffers = false;
+    for (int i = 0; i < highDryAudio.getNumSamples() && ! highDiffers; ++i)
+        highDiffers = std::abs (highDryAudio.getSample (0, i) - highWetAudio.getSample (0, i)) > 0.05f;
+    check (highDiffers, "transient stays audible on a bright high-pitched patch");
+
     juce::Random sectionRandom (0x0c1a55e5);
     bool sectionAlwaysActive = true;
     for (int i = 0; i < 24; ++i)
@@ -974,6 +990,64 @@ void testTransients()
             sectionAlwaysActive = false;
     }
     check (sectionAlwaysActive, "RAND in the transient section always enables a transient");
+
+    auto activeBase = drumz::makeDefaultSnapshot();
+    activeBase[static_cast<size_t> (drumz::ParamId::transientType)] = 1.0f;
+    const auto sectionChanged = drumz::randomiseSection (activeBase, drumz::ParamSection::transient, sectionRandom);
+    check (sectionChanged[static_cast<size_t> (drumz::ParamId::transientType)] > 0.5f
+               && sectionChanged[static_cast<size_t> (drumz::ParamId::transientType)] != 1.0f,
+           "RAND in the transient section changes away from the current transient type");
+
+    bool sectionMutateKeepsActive = true;
+    for (int i = 0; i < 24; ++i)
+    {
+        const auto mutated = drumz::mutateSection (activeBase, drumz::ParamSection::transient, sectionRandom, 0.15f);
+        if (mutated[static_cast<size_t> (drumz::ParamId::transientType)] < 0.5f)
+            sectionMutateKeepsActive = false;
+    }
+    check (sectionMutateKeepsActive, "MUTATE in the transient section never switches it off");
+
+    // An immediate preview trigger after changing a parameter must start with the
+    // new target values, not an in-flight smoothed snapshot.
+    {
+        auto settled = drumz::makeDefaultSnapshot();
+        settled[static_cast<size_t> (drumz::ParamId::transientType)] = 0.0f;
+        settled[static_cast<size_t> (drumz::ParamId::transientLevel)] = 0.0f;
+        auto wet = settled;
+        wet[static_cast<size_t> (drumz::ParamId::transientType)] = 1.0f;
+        wet[static_cast<size_t> (drumz::ParamId::transientLevel)] = 70.0f;
+
+        drumz::DrumEngine immediateEngine;
+        immediateEngine.prepare (48000.0);
+        juce::AudioBuffer<float> warmBlock (2, 512);
+        warmBlock.clear();
+        immediateEngine.renderBlock (warmBlock, 0, warmBlock.getNumSamples(), settled);
+        immediateEngine.triggerPreview();
+
+        juce::AudioBuffer<float> immediateBlock (2, 4800);
+        immediateBlock.clear();
+        immediateEngine.renderBlock (immediateBlock, 0, immediateBlock.getNumSamples(), wet);
+
+        drumz::DrumEngine referenceEngine;
+        referenceEngine.prepare (48000.0);
+        warmBlock.clear();
+        referenceEngine.renderBlock (warmBlock, 0, warmBlock.getNumSamples(), wet);
+        referenceEngine.triggerPreview();
+
+        juce::AudioBuffer<float> referenceBlock (2, 4800);
+        referenceBlock.clear();
+        referenceEngine.renderBlock (referenceBlock, 0, referenceBlock.getNumSamples(), wet);
+
+        float largestDelta = 0.0f;
+        for (int ch = 0; ch < immediateBlock.getNumChannels(); ++ch)
+            for (int i = 0; i < immediateBlock.getNumSamples(); ++i)
+                largestDelta = juce::jmax (largestDelta,
+                                           std::abs (immediateBlock.getSample (ch, i)
+                                                     - referenceBlock.getSample (ch, i)));
+
+        check (bufferPeak (immediateBlock) > 0.01f, "immediate transient preview produces audio");
+        check (largestDelta < 0.0001f, "preview trigger starts with the exact target transient settings");
+    }
 
     juce::Random auditRandom (0x0badcafe);
     constexpr int auditCases = 24;
