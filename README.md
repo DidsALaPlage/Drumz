@@ -297,7 +297,7 @@ runs the test suite and uploads `Drumz.exe` as an artifact on every push and pul
   spread reduction across the factory bank
 - the live audition trim scaling the engine output
 - embedded transient bank decoding, normalisation, OFF-bypass and all eleven transient types
-- transient audibility under extreme filter/amp/shape settings, and always-on section randomisation
+- transient audibility under extreme filter/amp/shape settings, low level/short decay and random-patch section mutation
 - per-section randomize and mutate isolation across all six sections
 - automatic filename incrementing for single exports and duplicate-free batch naming
 - export-list rendering for twelve sounds with the same name producing twelve separate files
@@ -309,7 +309,7 @@ runs the test suite and uploads `Drumz.exe` as an artifact on every push and pul
 - live engine transport, polyphonic trigger, preview trigger and stop fade
 - the randomizer and mutator across many seeds
 
-The current suite passes **1233 / 1233** checks. A quick DSP benchmark (not part of the normal test
+The current suite passes **1235 / 1235** checks. A quick DSP benchmark (not part of the normal test
 run) is available:
 
 ```powershell

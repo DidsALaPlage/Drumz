@@ -954,6 +954,16 @@ void testTransients()
         maskedDiffers = std::abs (maskedDryAudio.getSample (0, i) - maskedWetAudio.getSample (0, i)) > 0.05f;
     check (maskedDiffers, "transient stays audible with heavy filter, amp and shape settings");
 
+    auto quietWet = masked;
+    quietWet[static_cast<size_t> (drumz::ParamId::transientType)] = 8.0f;
+    quietWet[static_cast<size_t> (drumz::ParamId::transientLevel)] = 35.0f;
+    quietWet[static_cast<size_t> (drumz::ParamId::transientDecay)] = 0.015f;
+    const auto quietAudio = drumz::renderOneShot (quietWet, 48000.0, 0.5);
+    bool quietDiffers = false;
+    for (int i = 0; i < maskedDryAudio.getNumSamples() && ! quietDiffers; ++i)
+        quietDiffers = std::abs (maskedDryAudio.getSample (0, i) - quietAudio.getSample (0, i)) > 0.03f;
+    check (quietDiffers, "transient survives low level and short decay without losing its attack");
+
     juce::Random sectionRandom (0x0c1a55e5);
     bool sectionAlwaysActive = true;
     for (int i = 0; i < 24; ++i)
@@ -964,6 +974,31 @@ void testTransients()
             sectionAlwaysActive = false;
     }
     check (sectionAlwaysActive, "RAND in the transient section always enables a transient");
+
+    juce::Random auditRandom (0x0badcafe);
+    constexpr int auditCases = 24;
+    int audibleCases = 0;
+    float smallestDifference = 1.0f;
+    for (int i = 0; i < auditCases; ++i)
+    {
+        auto dry = drumz::randomiseAll (auditRandom);
+        dry[static_cast<size_t> (drumz::ParamId::transientType)] = 0.0f;
+        const auto wet = drumz::randomiseSection (dry, drumz::ParamSection::transient, auditRandom);
+
+        const auto dryAudio = drumz::renderOneShot (dry, 48000.0, 0.5);
+        const auto wetAudio = drumz::renderOneShot (wet, 48000.0, 0.5);
+        float difference = 0.0f;
+        for (int n = 0; n < dryAudio.getNumSamples(); ++n)
+            difference = juce::jmax (difference, std::abs (dryAudio.getSample (0, n) - wetAudio.getSample (0, n)));
+
+        smallestDifference = juce::jmin (smallestDifference, difference);
+        if (difference > 0.05f)
+            ++audibleCases;
+    }
+
+    std::cout << "  " << audibleCases << " / " << auditCases << " random transient sections clearly audible (min diff "
+              << smallestDifference << ")\n";
+    check (audibleCases >= auditCases - 2, "random transient section is audible over random patches");
 
     auto offBase = drumz::makeDefaultSnapshot();
     offBase[static_cast<size_t> (drumz::ParamId::transientType)] = 0.0f;

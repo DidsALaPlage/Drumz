@@ -160,9 +160,9 @@ void randomiseTransientInPlace (ParamSnapshot& s, juce::Random& rng, bool allowO
     else
         setChoice (s, ParamId::transientType, 1 + rng.nextInt (juce::jmax (1, typeCount - 1)));
 
-    setActual (s, ParamId::transientLevel, between (rng, 35.0f, 85.0f));
+    setActual (s, ParamId::transientLevel, between (rng, 45.0f, 85.0f));
     setActual (s, ParamId::transientTune, between (rng, -12.0f, 12.0f));
-    setActual (s, ParamId::transientDecay, logBetween (rng, 0.015f, 0.22f));
+    setActual (s, ParamId::transientDecay, logBetween (rng, 0.02f, 0.22f));
 }
 
 void nudgeParam (ParamSnapshot& s, ParamId id, juce::Random& rng, float strength)
@@ -371,7 +371,7 @@ ParamSnapshot mutateSection (const ParamSnapshot& current, ParamSection section,
             }
 
             if (s[idx (ParamId::transientLevel)] < 8.0f)
-                setActual (s, ParamId::transientLevel, between (rng, 35.0f, 75.0f));
+                setActual (s, ParamId::transientLevel, between (rng, 45.0f, 80.0f));
             break;
         }
 

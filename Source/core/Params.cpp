@@ -228,8 +228,8 @@ const std::vector<ParamSpec>& paramSpecs()
                                "Pitch of the sampled transient in semitones, relative to its recorded pitch."));
         p.push_back (makeKnob (ParamId::transientDecay, "transientDecay", "DECAY", 0.005f, 0.5f, 0.08f, true,
                                ParamUnit::Seconds, 2,
-                               "Exponential decay applied to the sampled transient. Short values make a click; "
-                               "long values let the attack ring."));
+                               "Tail decay applied after the sampled transient's initial attack. Short values make "
+                               "a click; long values let the attack ring."));
 
         return p;
     }();

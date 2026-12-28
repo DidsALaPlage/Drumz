@@ -400,7 +400,11 @@ float DrumVoice::renderTransient() noexcept
         const auto sampleValue = sample.samples[i0] * (1.0f - frac) + sample.samples[i1] * frac;
         const auto level = juce::jlimit (0.0f, 1.0f, params.transientLevel * 0.01f);
         const auto decay = juce::jmax (0.003f, params.transientDecay);
-        const auto envelope = std::exp (-static_cast<float> (t) / decay);
+        // Preserve the initial attack before the Decay control starts to fade the layer.
+        // Most of the samples peak in the first 10-22 ms, so decaying from t=0 would make
+        // short Decay settings swallow the transient itself.
+        const auto decayElapsed = juce::jmax (0.0f, static_cast<float> (t) - 0.02f);
+        const auto envelope = std::exp (-decayElapsed / decay);
         result = sampleValue * level * envelope;
     }
 
